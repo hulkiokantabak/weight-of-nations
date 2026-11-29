@@ -19,11 +19,11 @@ keywords:
   - Great Divergence
   - data visualization
   - reproducible research
-version: "8.2"
-date-released: "2026-06-01"
+version: "9.0"
+date-released: "2026-11-29"
 license: CC-BY-4.0
 notes: >-
-  Edition lineage: editions 1-7 were static documents; the eighth is the first living edition.
+  Edition lineage: editions 1-7 were static documents; the eighth was the first living edition. The ninth uses October 2026 WEO and November 2026 WDI.
   The canonical citable artifact is the dated PDF in book/ (or outputs/); the living source of
   truth is the repository. Code is offered under MIT; prose and data under CC-BY-4.0
   (recommended; the author confirms the final license — see LICENSE.md).

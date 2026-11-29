@@ -1,0 +1,15 @@
+{
+  "current": "9",
+  "archives": [
+    {
+      "id": "8",
+      "source_commit": "f2bf2bbd9a1b8d481df25ed570513233293f3f5c",
+      "formats": [
+        "edition.html",
+        "print.pdf",
+        "book.pdf",
+        "narration.pdf"
+      ]
+    }
+  ]
+}

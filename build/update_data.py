@@ -3,7 +3,8 @@
 update_data.py — a guarded harness for the annual/release data refresh.
 
 Philosophy (see skills/weight-of-nations-data-refresh): the living document updates by
-editing build/data.py ONLY, then re-running the 52-check suite and rebuilding. This tool does
+creating the attributed snapshot with snapshot_modern.py, checking the manuscript tables,
+and rebuilding. This tool does
 NOT silently rewrite data.py — the dual architecture keeps a human (or the Code executor) in
 the loop for every edit. Instead it:
 
@@ -27,17 +28,19 @@ SOURCE_FED = {
     "WORLD_NOMINAL_T":      ("IMF WEO (current US$)",                "every WEO (Apr/Oct)"),
     "WORLD_PPP_T":          ("IMF WEO (current int$)",               "every WEO (Apr/Oct)"),
     "PPP_2026_CURRENT":     ("IMF (current int$, present marker)",   "WEO"),
-    "PPP_2024_CURRENT":     ("WDI/IMF (current int$, 2024)",         "WDI"),
+    "PPP_2024_CURRENT":     ("WDI (current int$, 2024)",         "WDI"),
     "PPP_2024_CONST2021":   ("WDI (constant-2021 int$)",             "WDI"),
-    "SHARE24_NOM":          ("WDI country-sum, 2024 nominal",        "WDI"),
-    "SHARE24_PPP":          ("WDI country-sum, 2024 PPP",            "WDI"),
+    "SHARE24_NOM":          ("WDI official WLD, 2024 nominal",        "WDI"),
+    "SHARE24_PPP":          ("WDI official WLD, 2024 constant-2021 PPP",            "WDI"),
     "MULT24_NOM":           ("derived: nominal share / pop share",   "WDI (inputs)"),
     "MULT24_PPP":           ("derived: PPP share / pop share",       "WDI (inputs)"),
-    "POP24":                ("UN WPP / WDI population share",        "WPP / WDI"),
+    "POP24":                ("WDI official WLD population share",        "WDI"),
     "DELTA_NOM":            ("WDI 1990->2024 nominal deltas",        "WDI"),
     "DELTA_PPP":            ("WDI 1990->2024 PPP deltas",            "WDI"),
-    "JP_NOM":               ("WDI anchors [V] + benchmark [E]",      "WDI (endpoints)"),
-    "JP_PPP":               ("WDI anchors [V] + benchmark [E]",      "WDI (endpoints)"),
+    "WDI_2025":             ("WDI official WLD, standalone comparison", "WDI"),
+    "INDIA_RANK":           ("Provider rosters and reporting economies only", "WDI / WEO"),
+    "JP_NOM":               ("WDI observed, from the complete annual snapshot",      "WDI (whole series)"),
+    "JP_PPP":               ("WDI observed, from the complete annual snapshot",      "WDI (whole series)"),
 }
 
 # sane ranges for scalar sanity-checks
@@ -50,7 +53,7 @@ SCALAR_RANGES = {
 }
 
 def show():
-    print("=== Source-fed fields in data.py (edit these; leave derived fields alone) ===\n")
+    print("=== Source-fed fields in the attributed snapshot (do not edit outputs) ===\n")
     for k, (src, trig) in SOURCE_FED.items():
         v = getattr(D, k, "(absent)")
         vs = v if not isinstance(v, (list, dict)) else f"{type(v).__name__} len={len(v)}"
@@ -118,6 +121,6 @@ if __name__ == "__main__":
         show()
     if "--validate" in args:
         i = args.index("--validate")
-        validate(args[i+1:])
+        sys.exit(0 if validate(args[i+1:]) else 1)
     if "--check" in args:
-        check()
+        sys.exit(0 if check() else 1)

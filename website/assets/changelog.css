@@ -1,0 +1,30 @@
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url('fonts/fraunces-600.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('fonts/plex-sans-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url('fonts/plex-sans-600.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-display:swap;src:url('fonts/plex-mono-400.woff2') format('woff2')}
+:root{--paper:#FBF7EF;--tint:#F4EEE2;--ink:#221C17;--secondary:#52493F;--accent:#993C1D;--rule:#D7CCB9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 'IBM Plex Sans',system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,47rem);margin-inline:auto}
+header{background:var(--tint);padding:clamp(1.6rem,5vw,4rem) 0;border-bottom:1px solid var(--accent)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;font-weight:600}
+h1{font-size:clamp(2.5rem,7vw,4.4rem);margin:.3em 0}
+h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:.3em 0 .65em}
+h3{font-size:1.2rem;margin:1.45em 0 .3em}
+p{margin:.6em 0 1em}
+.label{color:var(--secondary);font:.78rem/1.45 'IBM Plex Mono',monospace}
+main{padding:1.4rem 0 3rem}
+article{padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+aside{padding:1.65rem 0 0}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible,.skip:focus{outline:2px solid var(--accent);outline-offset:3px}
+.skip:not(:focus){position:absolute;left:-10000px}
+.skip:focus{position:absolute;top:.5rem;left:.5rem;z-index:1;background:var(--paper);padding:.5rem}
+table{width:100%;border-collapse:collapse;margin:1.25em 0;color:var(--ink);font-size:.93rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;margin-bottom:.35em}
+th,td{text-align:left;padding:.55em;border-bottom:1px solid var(--rule);vertical-align:top}
+th[scope="row"]{font-weight:400}
+thead{background:var(--tint)}
+@media(max-width:23rem){th,td{padding:.4em .25em;line-height:1.4}}
+@media print{body{background:#fff;color:#000}.project-nav,.skip{display:none}header{padding:0;background:none}table{break-inside:avoid}}
+footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;font-size:.9rem}

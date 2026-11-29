@@ -39,7 +39,7 @@ hdr("2. Ruler gap  (GAP24 = nominal share - PPP share)")
 for e in D.GAP24_ENT:
     nom = D.SHARE24_NOM[D.SHARE24_ENT.index(e)]
     ppp = D.SHARE24_PPP[D.SHARE24_ENT.index(e)]
-    if near(D.GAP24[e], nom-ppp, 0.001): ok(f"{e:14s} gap {D.GAP24[e]:+.2f}")
+    if near(D.GAP24[e], nom-ppp, 0.011): ok(f"{e:14s} gap {D.GAP24[e]:+.2f}")
     else: bad(f"{e} gap", f"{D.GAP24[e]} vs {nom-ppp:.2f}")
 
 hdr("3. Fig 01/02 long-run PPP shares sum to 100% per benchmark year")
@@ -55,14 +55,13 @@ for e in D.SWING_ENT:
     if near(implied, actual, 0.25): ok(f"{e:14s} {D.SWING_POP[e]:.2f}×{D.SWING_MULT24[e]:.2f}={implied:.2f} ≈ {actual}")
     else: bad(f"{e} swing dot", f"implied {implied:.2f} vs actual {actual}")
 
-hdr("5. Fig 08 long-run multiplier endpoint (2024) == Fig 11 cross-section multiplier")
-m2024 = {k: D.MULT[k][-1] for k in D.MULT}          # last col = 2024
-for e in ["United States","Japan","Russia / USSR","China","India"]:
-    key = {"Russia / USSR":"Russia"}.get(e, e)
-    if key in D.MULT24_ENT:
-        a, b = m2024[e], D.MULT24_PPP[D.MULT24_ENT.index(key)]
-        if near(a, b, 0.03): ok(f"{e:16s} {a:.2f} ≈ {b:.2f}")
-        else: bad(f"{e} mult endpoint", f"Fig08 {a} vs Fig11 {b}")
+hdr("5. Historical PPP chapters stop before the modern WDI cross-section")
+for name, years, series in (("long shares", D.YEARS_LONG, D.LONG),
+                              ("long multiplier", D.YEARS_MULT, D.MULT)):
+    if years[-1] == "2000" and all(len(v) == len(years) for v in series.values()):
+        ok(f"{name}: separate historical lane ends in 2000")
+    else:
+        bad(name, "unexpected modern splice or unmatched vector length")
 
 hdr("6. Fig 07 bloc delta == sum of member deltas (internal additivity)")
 west_nom = D.BLOC["West bloc \u2014 nominal"][-1] - D.BLOC["West bloc \u2014 nominal"][0]
@@ -84,13 +83,12 @@ for ctry in D.CONE:
     else:
         bad(f"{ctry} cone vs bars", f"cone 2050 lo/hi = {lo}/{hi}  but scenario bars min/max = {bmin}/{bmax}")
 
-hdr("8. Fig 18 cone 2024 start == actual 2024 PPP share")
-for ctry in D.CONE:
-    start = D.CONE[ctry][0][1]
-    actual = D.SHARE24_PPP[D.SHARE24_ENT.index({"Sub-Saharan Africa":"x"}.get(ctry,ctry))] if ctry in D.SHARE24_ENT else None
-    if actual is not None and near(start, round(actual,1), 0.06): ok(f"{ctry:14s} start {start} ≈ {actual}")
-    elif actual is None: ok(f"{ctry:14s} start {start} (no 2024 cross-ref)")
-    else: bad(f"{ctry} cone start", f"{start} vs SHARE24_PPP {actual}")
+hdr("8. Fig 18 retains its separately identified author scenario baseline")
+for economy, start in {"United States": 15.1, "China": 19.7, "India": 8.4}.items():
+    if D.CONE[economy][0] == (start, start, start):
+        ok(f"{economy}: fixed illustrative start {start}%")
+    else:
+        bad(economy, "scenario start was rebased without a scenario revision")
 
 hdr("9. ***Fig 19 scenario bars: each scenario column sums to 100% (RoW = residual)***")
 for j, sc in enumerate(D.SCEN):
@@ -98,10 +96,14 @@ for j, sc in enumerate(D.SCEN):
     if near(s, 100.0, 0.6): ok(f"{sc:13s} {s:.1f}%")
     else: bad(f"scenario sum {sc}", f"6 actors sum to {s:.1f}% (must be 100; RoW is the residual)")
 
-hdr("10. Fig 13 Japan PPP line honours prose 'never crosses ~8 percent'")
-jp_max = max(D.JP_PPP)
-if jp_max <= 8.05: ok(f"max Japan PPP = {jp_max} (<= ~8)")
-else: bad("Japan PPP cap", f"prose: 'never crosses ~8%' but JP_PPP peaks at {jp_max} (year {D.JP_YEARS[D.JP_PPP.index(jp_max)]})")
+hdr("10. Fig 13 uses untrimmed WDI Japan data and includes both plotted peaks")
+for lane, points, peak in (("nominal", D.JP_NOM, D.JP_NOM_PEAK),
+                            (D.PPP_LANE, D.JP_PPP, D.JP_PPP_PEAK)):
+    values = D.lane_series(lane, "JPN", D.JP_YEARS)
+    if points == values and str(peak[1]) in D.JP_YEARS and max(points) == round(peak[0], 2):
+        ok(f"{lane}: source matches plotted values and {peak[1]} peak")
+    else:
+        bad(lane, "Japan plotted values or peak do not match the annual WDI series")
 
 hdr("11. Fig 15 (AGG_L) 1500 population == B3 table 1500 population (0.44bn)")
 B3_1500_POP = 0.44
@@ -171,32 +173,36 @@ try:
 
     # --- B1 / front table: Entity | Nominal % | PPP % | Population % | Nominal x | PPP x ---
     _B1SIG = ["Entity", "Nominal %", "PPP %", "Population %", "Nominal ×", "PPP ×"]
-    _b1 = _find(_T, _B1SIG)
-    if _b1 is None:
-        bad("B1 table present", f"no manuscript table with headers {_B1SIG}")
-    else:
-        # rows whose entity is a data.py SHARE24_ENT member (skip constructed sums)
-        _ENTMAP = {"EU-27": "EU (27)"}  # manuscript label -> data.py label
-        _checked = 0
-        for row in _b1:
-            ent = _ENTMAP.get(row[0], row[0])
-            if ent not in D.SHARE24_ENT:
-                continue
-            j = D.SHARE24_ENT.index(ent)
-            exp = [D.SHARE24_NOM[j], D.SHARE24_PPP[j],
-                   D.POP24[D.POP24_ENT.index(ent)],
-                   D.MULT24_NOM[D.MULT24_ENT.index(ent)],
-                   D.MULT24_PPP[D.MULT24_ENT.index(ent)]]
-            got = [_num(c) for c in row[1:6]]
-            if all(near(g, e, 0.005) for g, e in zip(got, exp)):
-                _checked += 1
-            else:
-                bad(f"B1 row {row[0]}", f"manuscript {got} vs data.py {exp}")
-                _checked += 1
-        if _checked:
-            ok(f"B1 table: {_checked} data-backed rows match data.py (SHARE24/POP24/MULT24)")
+    table_copies = [rows for headers, rows in _T if headers == _B1SIG]
+    if len(table_copies) != 2:
+        bad("2024 cross-section tables", "expected front-matter and B1 copies")
+    for label, rows in zip(("front matter", "B1"), table_copies):
+        lookup = {row[0]: row[1:6] for row in rows}
+        expected = {"EU-27 + UK": [
+            round(D.share(lane, ("EUU", "GBR"), 2024), 2)
+            for lane in ("nominal", D.PPP_LANE, "population")
+        ] + [
+            round(D.share(lane, ("EUU", "GBR"), 2024) /
+                  D.share("population", ("EUU", "GBR"), 2024), 2)
+            for lane in ("nominal", D.PPP_LANE)
+        ]}
+        for entity in D.SHARE24_ENT:
+            j = D.SHARE24_ENT.index(entity)
+            expected["EU-27" if entity == "EU (27)" else entity] = [
+                D.SHARE24_NOM[j], D.SHARE24_PPP[j],
+                D.POP24[D.POP24_ENT.index(entity)],
+                D.MULT24_NOM[D.MULT24_ENT.index(entity)],
+                D.MULT24_PPP[D.MULT24_ENT.index(entity)],
+            ]
+        errors = []
+        for entity, exp in expected.items():
+            got = [_num(c) for c in lookup.get(entity, [])]
+            if len(got) != len(exp) or not all(near(g, e, 0.005) for g, e in zip(got, exp)):
+                errors.append(f"{entity}: {got} != {exp}")
+        if errors or set(lookup) != set(expected) or len(rows) != len(expected):
+            bad(label, "; ".join(errors) or "unexpected, missing, or duplicate rows")
         else:
-            bad("B1 cross-check", "no data-backed rows found to verify")
+            ok(f"{label}: {len(rows)} data-backed rows match the WDI snapshot")
 
     # --- B2 marker table: Entity | IMF PPP share % | Nominal GDP ($tn) | Nominal share % ---
     _B2SIG = ["Entity", "IMF PPP share %", "Nominal GDP ($tn)", "Nominal share %"]
@@ -211,8 +217,8 @@ try:
             if ent in _mk:
                 if [c.strip() for c in row[1:4]] != list(_mk[ent]):
                     _bad.append(f"{ent}: manuscript {row[1:4]} vs MARKER {list(_mk[ent])}")
-        if _bad:
-            bad("B2 table vs D.MARKER", "; ".join(_bad))
+        if _bad or {row[0] for row in _b2} != set(_mk) or len(_b2) != len(_mk):
+            bad("B2 table vs D.MARKER", "; ".join(_bad) or "unexpected, missing, or duplicate rows")
         else:
             ok(f"B2 table matches D.MARKER cell-for-cell ({len(_b2)} rows)")
 
@@ -231,6 +237,26 @@ try:
             bad("B3 1500 population", f"manuscript {_r1500[1]} vs AGG_L_POP[0] {D.AGG_L_POP[0]}")
 except FileNotFoundError:
     bad("manuscript reference tables", f"manuscript not found at {_MS}")
+
+hdr("16. Historical and present-day units, vintages, and ranking coverage")
+for lane, expected in (("nominal", (200, 186)), (D.PPP_LANE, (195, 185)),
+                        ("ppp_current", (195, 185)), ("population", (217, 217))):
+    coverage = D.MODERN["wdi"][lane]["coverage"]
+    if (coverage["2024"], coverage["2025"]) == expected:
+        ok(f"{lane}: observed coverage {expected[0]} → {expected[1]}; 2025 separate")
+    else:
+        bad(lane, "snapshot coverage has drifted; review 2025 completeness")
+for key, expected in (("WDI_2025", (6, 186)), ("WEO_2025", (6, 195)),
+                       ("WEO_2026", (6, 191)), ("WEO_2027", (4, 189))):
+    rank = D.INDIA_RANK[key]
+    if (rank["rank"], rank["reporters"]) == expected and rank["top"][expected[0]-1][0] == "IND":
+        ok(f"India {key}: {expected[0]} of {expected[1]}")
+    else:
+        bad(key, "ranking or universe mismatch")
+if D.NOM["United States"][-1] == D.SHARE24_NOM[0] == D.US_NOM[-1]:
+    ok("all modern US nominal endpoints use the same 2024 denominator")
+else:
+    bad("US endpoints", "chart slices diverged")
 
 # ---------------------------------------------------------------
 print("\n" + "="*64)

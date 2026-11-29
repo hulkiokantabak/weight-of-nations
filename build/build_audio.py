@@ -7,9 +7,11 @@ numbers never get spoken — they live inside charts and grids the voice skips, 
 prose stays qualitative. This edition fixes that. Every crucial figure and table is
 rendered as a spoken-number NARRATION paragraph (no images, no grids — tables become
 sentences). A `narration` field on a block overrides its visual text; otherwise the
-number-rich caption is cleaned and spoken. Output: the-shifting-weight-of-nations-audio.pdf.
+number-rich caption is cleaned and spoken. Output: a listening PDF and matching
+UTF-8 narration text.
 """
 import os, re, html
+from html.parser import HTMLParser
 import data as D
 import content
 from build_pdf import FONT_FACES
@@ -18,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.environ.get("WON_OUTPUT_DIR", os.path.join(HERE, "..", "outputs"))
 os.makedirs(OUTDIR, exist_ok=True)
 OUT = os.path.join(OUTDIR, "the-shifting-weight-of-nations-audio.pdf")
+TEXT_OUT = os.path.join(OUTDIR, "the-shifting-weight-of-nations-narration.txt")
 
 # ----------------------------------------------------------------- TTS cleaner
 def tts(s):
@@ -28,22 +31,29 @@ def tts(s):
     s = re.sub(r'<span class="sw"[^>]*></span>\s*', '', s)   # colour swatches -> nothing
     s = re.sub(r'<[^>]+>', '', s)                            # any other tags -> inner text
     s = html.unescape(s)                                     # &amp; &times; -> & ×
-    # money / magnitudes
-    s = re.sub(r'\$(\d+(?:\.\d+)?)\s*[Tt]\b', r'$\1 trillion', s)   # $126T -> $126 trillion
-    s = re.sub(r'(\d+(?:\.\d+)?)\s*bn\b', r'\1 billion', s)         # 9.7bn -> 9.7 billion
-    # approximations
-    s = re.sub(r'~\s*(\d)', r'about \1', s)                  # ~18 -> about 18
-    s = s.replace('\u2248', 'about ')                        # ≈
-    # ranges & dashes
-    s = re.sub(r'(\d)\s*\u2013\s*(\d)', r'\1 to \2', s)      # 2025–26 -> 2025 to 26
-    s = s.replace('\u2013', ', ')                            # en-dash -> pause
-    s = s.replace('\u2014', ', ')                            # em-dash -> pause
-    s = s.replace('\u00b7', ', ')                            # middle dot -> pause
-    # symbols
-    s = s.replace('\u00d7', ' times ')                       # ×
-    s = s.replace('\u2192', ' to ')                          # →
-    s = s.replace('\u2153', 'one third')                     # ⅓
-    s = s.replace('%', ' percent')
+    # Spoken notation preserves values, scale, and measurement lane.
+    # Bibliographic URLs stay in the visual edition, not in the listening text.
+    s = re.sub(r"(?:https?://|www\.)[^\s<>]+|"
+               r"(?<![\w@])(?:[A-Za-z0-9-]+\.)+(?:com|org|edu|gov|net|se|io|info)/[^\s<>)]+",
+               "[link in the reading edition]", s, flags=re.I)
+    s = re.sub(r"\bv(?=\d+\.\d+\b)", "version ", s, flags=re.I)
+    s = re.sub(r"(?i)\b(int|us)\\?\$", lambda m: {"int": "international dollars", "us": "U.S. dollars"}[m[1].lower()], s)
+    s = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)(?:\s*([TtBbMm])\b|\s+(trillion|billion|million)\b)?",
+               lambda m: " ".join(filter(None, (m[1], m[3] or {"t": "trillion", "b": "billion", "m": "million"}.get((m[2] or "").lower()), "dollars"))), s)
+    s = re.sub(r"(\d)\s*(bn|mn)\b", lambda m: m[1] + {"bn": " billion", "mn": " million"}[m[2]], s)
+    s = re.sub(r"[~≈]\s*(?=\d)", "about ", s)
+    s = re.sub(r"(?<!\w)−(?=\d)", "minus ", s)
+    s = re.sub(r"(?<![\w.])-(?=\d+\.\d|\d+\s*%)", "minus ", s)
+    s = re.sub(r"(?<!\d)((?:1[5-9]|20)\d{2})[–-](\d{2})(?!\d)",
+               lambda m: f"{m[1]} to {m[1][:2]}{m[2]}", s)
+    s = re.sub(r"(\d)\s*–\s*(?=\d)", r"\1 to ", s)
+    s = re.sub(r"×\s*(\d+(?:\.\d+)?)", r"\1 times", s)
+    s = re.sub(r"\s*/\s*(?=\d+(?:\.\d+)? times)", ", versus ", s)
+    s = re.sub(r"(?<=\d)\s*\+\s*(?=\d)", " plus ", s)
+    for old, new in {"–": ", ", "—": ", ", "·": ", ", "×": " times ",
+                     "→": " to ", "⅓": " one third ", "%": " percent",
+                     "≥": " at least ", "≤": " at most "}.items():
+        s = s.replace(old, new)
     # tidy
     s = re.sub(r'\s+', ' ', s)
     s = re.sub(r'\s+([.,;:])', r'\1', s)
@@ -70,17 +80,18 @@ def render(b):
         out = [f'<h1>{esc(tts(b["h1"]))}</h1>']
         out.append(P(b["kicker"], "kick"))
         out.append(P(b["standfirst"], "stand"))
-        out.append('<p class="aud">An audio edition — figures and tables read aloud with their numbers.</p>')
+        out.append(P("Listening edition. Figures and tables are described in spoken form. For source links and full technical visuals, see the reading edition.", "aud"))
         if b.get("byline"):
             out.append(P(b["byline"], "by"))
         insp = dl.get("Inspired by")
         if insp:
+            insp = re.split(r"\s+[—–]\s+(?:https?://|youtube\.com/)", insp, maxsplit=1)[0]
             out.append(P(f"Inspired by {insp}.", "by"))
         ed = dl.get("Edition")
         span = dl.get("Span")
         tail = []
         if span: tail.append(f"Spanning {span}")
-        if ed: tail.append(ed.replace("·", "edition,"))
+        if ed: tail.append(ed.replace("·", ","))
         if tail:
             out.append(P(". ".join(tail) + ".", "by"))
         return "\n".join(x for x in out if x)
@@ -102,7 +113,7 @@ def render(b):
     if k == "section":
         num = tts(b.get("num", ""))
         title = tts(b["title"])
-        lead = f"{num}. " if num else ""
+        lead = f"{num}. " if num and num.casefold() not in {"totals", "reading"} else ""
         return f'<h2>{esc(lead + title)}</h2>'
 
     if k == "lede":
@@ -126,10 +137,12 @@ def render(b):
         return "\n".join(out)
 
     if k == "fig":
-        label = tts(b.get("num", "")).replace("Fig.", "Figure")
+        label = re.sub(r"\b0(\d)\b", r"\1", tts(b.get("num", "")).replace("Fig.", "Figure"))
         title = tts(b["title"])
         body = tts(b.get("narration") or b.get("caption") or "")
-        return f'<p class="fig"><span class="lbl">{esc(label)}.</span> {esc(title)}. {esc(body)}</p>'
+        qualification = tts(b.get("sub", ""))
+        prose = " ".join((value.rstrip(".") + ".") for value in (title, qualification, body) if value)
+        return f'<p class="fig"><span class="lbl">{esc(label)}.</span> {esc(prose)}</p>'
 
     if k == "scenarios":
         out = []
@@ -148,9 +161,9 @@ def render(b):
         return f'<ol class="concl">{items}</ol>'
 
     if k == "table_marker":
-        out = [P("A present-day marker, the IMF's 2025 to 2026 vintage, kept separate from the "
-                 "long-run series. World output at market rates is about $126 trillion. For each "
-                 "actor: its share of world output on the PPP ruler, its output in trillions of "
+        out = [P("The IMF World Economic Outlook projection, kept separate from the "
+                 f"long-run series. World output at market rates is about {D.WORLD_NOMINAL_T} trillion dollars. "
+                 "For each actor: its share of world output on the PPP ruler, its output in trillions of "
                  "dollars at market rates, and its share at market rates.", "tcap")]
         for ent, ppp, nomt, noms in D.MARKER:
             out.append(P(f"{ent}: {ppp} percent on the PPP ruler; "
@@ -191,18 +204,19 @@ def render(b):
         if is_two_rulers:
             for r in b["rows"]:
                 ent = tts(r[0])
-                nom = re.sub(r"\..*", "", r[1]); ppp = re.sub(r"\..*", "", r[2]); pop = r[3]
-                nomx = tts(r[4]); pppx = tts(r[5])
-                out.append(P(f"{ent}: about {nom} percent of world output at market rates, "
-                             f"about {ppp} percent on the PPP ruler, and {pop} percent of world "
-                             f"population. Its output-per-person multiplier is {nomx} at market "
-                             f"rates and {pppx} on PPP.", "trow"))
+                nom, ppp, pop = (tts(value).removesuffix(" percent") for value in r[1:4])
+                nomx, pppx = (tts(value).removesuffix(" times") for value in r[4:6])
+                out.append(P(f"{ent}: {nom} percent of world output at market rates, "
+                             f"{ppp} percent on the PPP ruler, and {pop} percent of world "
+                             f"population. Its output per person is {nomx} times the world average "
+                             f"at market rates, and {pppx} times the world average on the PPP ruler.", "trow"))
         else:
             # qualitative tables: speak the subject, then the remaining cells as sentences
             for r in b["rows"]:
-                subj = tts(r[0])
-                rest = ". ".join(tts(c) for c in r[1:] if str(c).strip())
-                out.append(P(f"{subj}. {rest}", "trow"))
+                cells = (tts(value).strip() for value in r)
+                row = " ".join(cell if cell.endswith((".", "?", "!")) else cell + "."
+                               for cell in cells if cell)
+                out.append(P(row, "trow"))
         if b.get("foot"):
             out.append(P(b["foot"], "tfoot"))
         return "\n".join(out)
@@ -234,7 +248,7 @@ h2{ font-family:'Fraunces',serif; font-weight:600; font-size:15.5pt; margin:9mm 
 h3{ font-family:'Fraunces',serif; font-weight:600; font-size:12.5pt; margin:5mm 0 1.5mm; color:var(--ink); break-after:avoid; }
 p{ margin:0 0 3.2mm; orphans:2; widows:2; }
 p.kick{ font-family:'PlexMono',monospace; font-size:8.4pt; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--ink-faint); margin-bottom:2mm; }
+  color:var(--ink-faint); margin-bottom:2mm; }
 p.stand{ font-size:13.5pt; color:var(--ink-soft); line-height:1.5; }
 p.aud{ font-family:'PlexMono',monospace; font-size:8.6pt; letter-spacing:.05em;
   color:var(--accent); margin:1mm 0 3mm; }
@@ -255,15 +269,54 @@ ol.concl li{ margin-bottom:2.5mm; }
 """
 
 # ----------------------------------------------------------------- build
-def build():
+class ListeningText(HTMLParser):
+    """Extract sequential text from the same semantic blocks used by the PDF."""
+    breaks = {"h1", "h2", "h3", "p", "li"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lines = []
+        self.active = None
+        self.current = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.breaks:
+            self.active = tag
+            self.current = []
+
+    def handle_data(self, data):
+        if self.active:
+            self.current.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == self.active:
+            line = "".join(self.current).strip()
+            if line:
+                self.lines.append((tag, line))
+            self.active = None
+
+
+def listening_editions():
     body = "\n".join(filter(None, (render(b) for b in content.SECTIONS)))
+    reader = ListeningText()
+    reader.feed(body)
+    return body, reader.lines
+
+
+def build():
+    body, lines = listening_editions()
     doc = (f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+           f"<title>The Shifting Weight of Nations: Listening Edition</title>"
            f"<style>{FONT_FACES}{CSS}</style></head><body>{body}</body></html>")
     from weasyprint import HTML
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     HTML(string=doc, base_url=HERE).write_pdf(OUT)
+    with open(TEXT_OUT, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write("\n\n".join(text for _, text in lines) + "\n")
     return OUT, os.path.getsize(OUT)
+
 
 if __name__ == "__main__":
     path, size = build()
-    print("audio edition:", path, f"{size/1024:.0f} KB")
+    print("listening PDF:", path, f"{size/1024:.0f} KB")
+    print("listening text:", TEXT_OUT, f"{os.path.getsize(TEXT_OUT)/1024:.0f} KB")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Parse the Seventh-Edition manuscript (.md) into content.SECTIONS blocks.
+"""Parse the current manuscript (.md) into content.SECTIONS blocks.
 Faithful: prose is taken verbatim; only structure is mapped. Figures map to the
 existing 16 chart renderers (resequenced) + 6 new coda renderers."""
 import re, pprint, os
@@ -73,7 +73,7 @@ for l in mast_lines[1:]:
         else:
             dateline.append((label, inline(val)))
 masthead = {"k": "masthead",
-            "kicker": "A data essay \u00b7 economic history \u00b7 eighth edition",
+            "kicker": "A data essay \u00b7 economic history \u00b7 ninth edition (version 9.0)",
             "h1": h1, "standfirst": standfirst, "byline": byline, "dateline": dateline}
 
 # ---- tokenize body ----
@@ -219,7 +219,7 @@ flush()
 
 # ---- write content.py ----
 hdr = ("# -*- coding: utf-8 -*-\n"
-       "# AUTO-GENERATED from the Seventh-Edition manuscript by parse_manuscript.py.\n"
+       "# AUTO-GENERATED from the current manuscript by parse_manuscript.py.\n"
        "# Edit the manuscript + re-run the parser; do not hand-edit.\n"
        "SECTIONS = ")
 with open(OUT, "w", encoding="utf-8") as f:

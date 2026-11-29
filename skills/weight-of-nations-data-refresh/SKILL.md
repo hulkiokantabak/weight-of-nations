@@ -17,9 +17,12 @@ description: >
 
 # weight-of-nations-data-refresh — keeping the numbers current without moving the argument
 
-The living property of this essay is **narrow on purpose**: refreshing it touches only
-`build/data.py`. The prose is a method and a set of *directions*; those do not expire when a
+A refresh starts with a dated source snapshot in `data/snapshots/`. The computed fields live in `build/data.py`; any duplicated body values, captions and reference tables belong in the manuscript. The prose is a method and a set of *directions*; those do not expire when a
 denominator is revised. This skill is the ritual and the source map that make the refresh safe.
+
+## Ninth-edition source convention
+
+The current analytical lane is November 2026 WDI with the official World Bank World (WLD) denominator and EU (EUU) numerator. Nominal is current US dollars; analytical PPP is constant 2021 international dollars. WDI current PPP is separately reported for scale, as is the October IMF projection. The 2025 WDI numbers are context, not extra endpoints on the 1990–2024 charts. Preserve the original 2050 scenario inputs unless the author explicitly reopens them.
 
 ---
 
@@ -86,9 +89,9 @@ The consistency suite enforces this; if you hand-type a derived value it will go
 
 1. **Stage the new numbers in `docs/source-research.md` first**, with the source, the vintage,
    and the URL. Never edit `data.py` from memory — copy from the recorded source. Mark `[V]`.
-2. **Edit `build/data.py` only.** Change the inputs that moved; leave derived fields alone.
+2. **Stage the new source snapshot** and update its reference in `build/data.py`. Change the inputs that moved; leave derived fields alone.
    Use `build/update_data.py` for the structured fields (it validates types and ranges).
-3. **Re-run the suite:** `cd build && python3 check_consistency.py`. Expect `55 passed, 0
+3. **Re-run the suite:** `cd build && python3 check_consistency.py`. Expect `0
    FAILED` (the RESULT line ends `, 0 FAILED`). The checker now **exits non-zero** when any
    check fails, so a red check **blocks** the build — fix the data, not the check (unless the
    check itself encoded a now-obsolete assumption, in which case escalate to the orchestrator).
@@ -107,8 +110,7 @@ The consistency suite enforces this; if you hand-type a derived value it will go
      crossover flipped) → **stop.** This is a new analytical edition. Route it through
      `weight-of-nations-panel`, let the author ratify the prose change, then re-parse, rebuild,
      bump the **edition** number, and commit.
-6. **Commit / open a PR.** The GitHub Action opens a PR rather than committing blind, so a
-   human ratifies before publication. Push to the project repo.
+6. **Commit / open a PR.** Use a numbered review branch to build all formats without publishing. Push the sources and reviewed outputs. Follow [the release checklist](../../docs/releasing-editions.md) to add the changelog and keep the previous edition available.
 
 ---
 
@@ -143,7 +145,7 @@ The consistency suite enforces this; if you hand-type a derived value it will go
 [ ] New numbers recorded in docs/source-research.md + data/snapshots/<vintage>/ (source + URL, [V])
 [ ] build/data.py inputs updated (derived fields left alone)
 [ ] manuscript reference tables (front + B1/B2/B3) updated to match if SHARE24_*/POP24/MULT24_*/MARKER/AGG_L_POP[0] moved
-[ ] check_consistency.py → 55 passed, 0 FAILED (exits non-zero on any failure)
+[ ] check_consistency.py → 0 FAILED (exits non-zero on any failure)
 [ ] parse_manuscript.py re-run if any manuscript table or prose changed
 [ ] four outputs rebuilt clean (PDF + with-cover PDF + HTML + audio)
 [ ] claim registry (data/claim-registry.md + AUDIT) refreshed if any verdict moved

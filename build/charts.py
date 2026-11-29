@@ -114,14 +114,18 @@ def nom():
 # ---------------- Fig 05 US nominal 1913 ----------------
 def us():
     fig,ax=_new(7.4,4.2); x=np.arange(len(D.YEARS_US))
-    ax.plot(x,D.US_NOM,marker="o",ms=5,lw=2.6,color=c("us"),mec=CARD,mew=1.0)
-    ax.fill_between(x,D.US_NOM,color=c("us"),alpha=0.07)
+    cut=len(D.US_NOM_BENCHMARK)
+    ax.plot(x[:cut],D.US_NOM[:cut],marker="o",ms=5,lw=2.0,ls=(0,(4,3)),
+            color=c("us"),mec=CARD,mew=1.0,label="Early benchmarks (estimates)")
+    ax.plot(x[cut:],D.US_NOM[cut:],marker="o",ms=5,lw=2.6,
+            color=c("us"),mec=CARD,mew=1.0,label="WDI, from 1960")
+    ax.fill_between(x[cut:],D.US_NOM[cut:],color=c("us"),alpha=0.07)
     i45=D.YEARS_US.index("1945")
     ax.annotate("~50% \u2014 the rubble peak",xy=(i45,50),xytext=(i45+0.4,52.5),
                 fontproperties=F_SANS,color=c("us"),
                 arrowprops=dict(arrowstyle="-",color=c("us"),lw=1))
     _style(ax,ymax=58,ystep=10,xlabels=D.YEARS_US,xpos=x)
-    _title(ax,"US share of world GDP, nominal, 1913\u20132024 (benchmark estimates)")
+    _title(ax,"US share of world GDP, nominal, 1913\u20132024"); _legend(ax,2)
     return _save(fig,"us")
 
 # ---------------- Fig 06 bloc both rulers ----------------
@@ -261,9 +265,9 @@ def scatter24():
 def jp():
     fig,ax=_new(7.4,4.4); x=np.arange(len(D.JP_YEARS))
     ax.plot(x,D.JP_NOM,marker="o",ms=4.5,lw=2.6,color=c("jp"),label="Japan — nominal (market rates)",mec=CARD,mew=1.0)
-    ax.plot(x,D.JP_PPP,marker="o",ms=4.0,lw=2.4,ls=(0,(5,3)),color=c("ru"),label="Japan — PPP (real output)",mec=CARD,mew=0.9)
+    ax.plot(x,D.JP_PPP,marker="o",ms=4.0,lw=2.4,ls=(0,(5,3)),color=c("ru"),label="Japan — PPP (constant 2021 int’l $)",mec=CARD,mew=0.9)
     ipk=D.JP_YEARS.index("1994")
-    ax.annotate("1994 nominal peak ~18.2%",xy=(ipk,18.2),xytext=(ipk+0.5,18.4),
+    ax.annotate("1994 nominal peak ~18.2%",xy=(ipk,D.JP_NOM[ipk]),xytext=(ipk+0.5,18.4),
                 fontproperties=F_SANS,color=c("jp"),
                 arrowprops=dict(arrowstyle="-",color=c("jp"),lw=1))
     _style(ax,ymax=20,ystep=5,xlabels=D.JP_YEARS,xpos=x)
@@ -309,7 +313,7 @@ def _twin_spines(ax,ax2):
 def world_long():
     fig,ax=_new(7.4,4.6); x=np.arange(len(D.AGG_L_YEARS))
     bars=ax.bar(x,D.AGG_L_POP,width=0.60,color=c("eu"),alpha=0.85,
-                edgecolor=CARD,linewidth=0.7,label="World population (billions)",zorder=2)
+                edgecolor=CARD,linewidth=0.7,label="Population (historical / WDI)",zorder=2)
     ax.set_ylim(0,7); ax.set_yticks(np.arange(0,7.01,1))
     ax.yaxis.grid(True,color=GRID,linewidth=1.0); ax.set_axisbelow(True)
     ax.set_ylabel("world population (billions)",fontproperties=F_SANS,color=SOFT)
@@ -336,7 +340,7 @@ def world_modern():
     x0,x1=1900,2050
     # population (left axis): solid actual + dashed projection
     pl,=ax.plot(D.AGG_M_POP_X,D.AGG_M_POP,marker="o",ms=4.5,lw=2.8,color=INK,
-                mec=CARD,mew=1.0,label="World population (billions)",zorder=4)
+                mec=CARD,mew=1.0,label="Population (historical / WDI)",zorder=4)
     ax.plot(D.AGG_M_POP_PX,D.AGG_M_POP_PROJ,lw=2.4,ls=(0,(5,3)),color=INK,alpha=0.55,zorder=4)
     ax.scatter([D.AGG_M_POP_PX[-1]],[D.AGG_M_POP_PROJ[-1]],s=46,color=INK,alpha=0.55,
                edgecolor=CARD,linewidth=1.0,zorder=5)
@@ -355,7 +359,7 @@ def world_modern():
     ax2.yaxis.set_major_formatter(lambda v,_: f"${v:g}T")
     # "now" marker + endpoint annotations
     ax.axvline(2024,color=RULE,lw=1.0,ls=(0,(2,3)),zorder=1)
-    ax.annotate("8.2bn",(2024,8.2),xytext=(-4,6),textcoords="offset points",
+    ax.annotate(f"{D.AGG_M_POP[-1]:.2f}bn",(2024,D.AGG_M_POP[-1]),xytext=(-4,6),textcoords="offset points",
                 fontproperties=F_MONO,color=INK,fontsize=8,ha="right",zorder=6)
     ax.annotate("9.7bn (2050,\nUN median)",(2050,9.7),xytext=(-2,-2),textcoords="offset points",
                 fontproperties=F_MONO,color=SOFT,fontsize=7.5,ha="right",va="top",zorder=6)

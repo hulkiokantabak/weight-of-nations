@@ -6,6 +6,24 @@ a data essay: **patch** = typo/layout/metadata; **minor** = new data, no thesis 
 Every release is tagged; history is never silently overwritten. Each entry names the change and,
 for data, its source and ruler labels.
 
+## v9.0 — 29 November 2026 · reviewed data and publishing update
+
+- The October IMF projection for 2026 world GDP is US$128.0T at market rates and
+  224.3T in current international dollars at purchasing-power parity (PPP). The
+  World Bank's November 2026 vintage supplies the matched 1990–2024 comparisons;
+  2025 is shown separately because fewer economies report it.
+- U.S. nominal GDP share over 1990–2024 still sits near one quarter. Its change is
+  now +0.30 percentage points, not −1.1. The bloc figures and Japan’s peak use
+  clearly labeled, reproducible rulers. India ranks sixth in the 2025 nominal
+  tables; the IMF’s fourth-place 2027 figure is a projection.
+- The historical series no longer join unmatched recent points. The illustrative
+  2050 scenario numbers remain those of the original edition, not new forecasts.
+- Rebuilt the interactive, print, with-cover and read-aloud editions, plus a
+  narration text and a synthesized voice recording with chapter starts.
+- A [reader changelog](https://hulkiokantabak.github.io/weight-of-nations/changelog.html)
+  explains the changes. [Previous editions](https://hulkiokantabak.github.io/weight-of-nations/previous-editions.html)
+  retains the original dated files separately. The Google Books edition is unchanged.
+
 ## Book web link + Appendix E correction + compact cover (2026-06-02, post-v8.5)
 - PROSE: added the website link to the book — a "Web" field on the page-1 masthead
   (`hulkiokantabak.github.io/weight-of-nations`) and the live-site + repo URLs in Appendix F. Per the

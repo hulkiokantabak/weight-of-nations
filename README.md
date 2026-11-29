@@ -9,12 +9,21 @@ A skeptical, interactive data essay on five centuries of world-GDP shares — an
 
 **Directed by Hulki Okan Tabak; written by Claude 4.8 and Hulki Okan Tabak.**
 
+## Current edition · 9.0 · 29 November 2026
+
+[What changed and why](https://hulkiokantabak.github.io/weight-of-nations/changelog.html)
+· [Previous editions](https://hulkiokantabak.github.io/weight-of-nations/previous-editions.html)
+· [November data snapshot](data/snapshots/2026-11-29/).
+The new web edition and downloads are separate from the June 2026 files.
+The existing Google Books edition is unchanged.
+
 ## Read It
 
 - **Read online (interactive edition):** **<https://hulkiokantabak.github.io/weight-of-nations/>**
 - **The book (PDF, with cover):** [`the-shifting-weight-of-nations-with-cover.pdf`](outputs/the-shifting-weight-of-nations-with-cover.pdf)
 - **Print interior (PDF, no cover):** [`the-shifting-weight-of-nations.pdf`](outputs/the-shifting-weight-of-nations.pdf)
 - **Audio / screen-reader edition (TTS):** [`the-shifting-weight-of-nations-audio.pdf`](outputs/the-shifting-weight-of-nations-audio.pdf)
+- **Listen (synthetic voice):** [MP3](https://hulkiokantabak.github.io/weight-of-nations/releases/9/voice.mp3) · [plain narration text](https://hulkiokantabak.github.io/weight-of-nations/releases/9/narration.txt)
 - **Cover art (PNG):** [`build/covers/…-cover.png`](build/covers/the-shifting-weight-of-nations-cover.png)
 - **Project:** [Changelog](CHANGELOG.md) · [Charter](CHARTER.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
@@ -33,8 +42,8 @@ One source of truth (`build/data.py` + the manuscript) renders every edition, so
 | Edition | File | For |
 |---|---|---|
 | **Interactive** | [live site](https://hulkiokantabak.github.io/weight-of-nations/) · `outputs/…​.html` | reading and exploring in a browser — 16 live figures + a West-bloc toggle |
-| **Book (with cover)** | `outputs/…-with-cover.pdf` (63 pp) | the reader's book — download, quote, cite |
-| **Print interior (no cover)** | `outputs/…​.pdf` (62 pp) | publishers that attach a cover separately (e.g. Google Books) |
+| **Book (with cover)** | `outputs/…-with-cover.pdf` | the reader's book — download, quote, cite |
+| **Print interior (no cover)** | `outputs/…​.pdf` | publishers that attach a cover separately (e.g. Google Books) |
 | **Audio / TTS** | `outputs/…-audio.pdf` | spoken-aloud reading — numbers narrated, no tables/figure scaffolding (Speechify, Peech) |
 | **Cover** | `build/covers/…-cover.png` | the standalone, high-resolution cover art |
 
@@ -42,16 +51,16 @@ You never hand-edit a rendered edition — edit the source and re-run the builde
 
 ## A Living Document
 
-Editions 1–7 were static documents, rebuilt by hand from one chat to the next. The **eighth edition** is the first to live here, in a public repository whose editions are pure functions of one source. The update mechanism is deliberately **narrow** — it touches only the data file:
+Editions 1–7 were static documents, rebuilt by hand from one chat to the next. The **eighth edition** is the first to live here, in a public repository whose editions are built from one manuscript and versioned sources. The ninth edition follows the same principle. The update mechanism is deliberately **narrow** — it starts from a dated source snapshot:
 
-- A new **IMF WEO** (April / October), **World Bank WDI**, or **UN WPP** release → numbers updated in **one place** (`build/data.py`).
-- A **52-check consistency suite** re-runs and must stay green.
+- A new **IMF WEO** (April / October), **World Bank WDI**, or **UN WPP** release → new inputs land in `data/snapshots/`; `build/data.py` calculates the edition’s figures.
+- A **consistency suite** re-runs and must stay green.
 - All editions **rebuild** from the corrected source.
 - The **prose is not rewritten** — a method and a set of *directions* don't expire when a denominator is revised. Only a change of *direction* (a plateau becoming a decline; a laggard converging) reopens the argument, and only through the review body.
 
-The automation is in [`.github/workflows/living-update.yml`](.github/workflows/living-update.yml); the field-by-field source map and the update ritual live in [`skills/weight-of-nations-data-refresh/`](skills/weight-of-nations-data-refresh/).
+The scheduled [living checks](.github/workflows/living-update.yml) verify the current release without silently fetching or publishing data. An authorized numbered review branch runs the [format builder](.github/workflows/review-editions.yml); the field-by-field source map and the update ritual live in [`skills/weight-of-nations-data-refresh/`](skills/weight-of-nations-data-refresh/).
 
-**Three layers, one honest claim.** (1) **Dated editions** for readers and citation (this PDF, the audio, the interactive page); (2) this **living public repository** as the source of truth, with each edition marked by a git tag (`v8.0`, `v8.1`, …; tags only, no GitHub Release entries); (3) the **Weight of Nations skill**, which codifies the reasoning and is the *interface* to the repo, not a second source of truth. The "living" claim is modest: the editions are dated snapshots; the report **can** be updated — by the author or by contributors via fork/PR — but updating is **optional and promised to no one**. If it is never touched again, the dated snapshot stands as a complete edition; and if the automation ever breaks, the last good PDF plus `build/data.py` is the canonical fallback. The full rationale is in [`docs/living-document.md`](docs/living-document.md); the moral center is [`CHARTER.md`](CHARTER.md).
+**Three layers, one honest claim.** (1) **Dated editions** for readers and citation (this PDF, the audio, the interactive page); (2) this **living public repository** as the source of truth, with each public edition identified by its dated copy and Git commit; (3) the **Weight of Nations skill**, which codifies the reasoning and is the *interface* to the repo, not a second source of truth. The "living" claim is modest: the editions are dated snapshots; the report **can** be updated — by the author or by contributors via fork/PR — but updating is **optional and promised to no one**. If it is never touched again, the dated snapshot stands as a complete edition; and if the automation ever breaks, the last good PDF plus `build/data.py` is the canonical fallback. The full rationale is in [`docs/living-document.md`](docs/living-document.md); the moral center is [`CHARTER.md`](CHARTER.md).
 
 ## Repository Map
 
@@ -66,7 +75,7 @@ weight-of-nations/
 │   ├── charts.py          22 figure renderers (matplotlib; bundled fonts in ttf/)
 │   ├── content.py         AUTO-GENERATED prose blocks (do not hand-edit)
 │   ├── parse_manuscript.py  manuscript .md → content.py
-│   ├── check_consistency.py the 52-check suite (run before every build)
+│   ├── check_consistency.py the release consistency suite (run before every build)
 │   ├── update_data.py     guarded data-refresh harness
 │   ├── build_pdf.py / build_html.py / build_audio.py   the three edition renderers
 │   ├── build_cover.py     prepend the cover → the with-cover PDF
@@ -79,8 +88,10 @@ weight-of-nations/
 ├── data/claim-registry.md ruler-labeled public-claim registry
 ├── skills/                the three project skills (orchestrator · panel · data-refresh)
 ├── publication/PUBLISH-GUIDE.md   Google Books / Substack / Medium checklist
-└── .github/workflows/     living-update.yml (PR-on-refresh) · pages.yml (deploy the site)
+└── .github/workflows/     living-update.yml (published-file checks) · pages.yml (deploy the site)
 ```
+
+See [the release guide](docs/releasing-editions.md) for the dated archive workflow.
 
 ## Build It Yourself
 
@@ -95,11 +106,12 @@ mkdir -p ~/.fonts && cp build/ttf/*.ttf ~/.fonts/ && fc-cache -f
 
 # 3. build the editions (writes to outputs/ by default; override with WON_OUTPUT_DIR)
 cd build
-python3 check_consistency.py          # expect: 52 passed, 0 FAILED
+python3 check_consistency.py          # expect: 0 FAILED
 python3 build_pdf.py
 python3 build_html.py
 python3 build_audio.py
 python3 build_cover.py                 # the with-cover PDF
+python3 build_narration.py             # requires FFmpeg with libflite and libmp3lame
 ```
 
 Re-run `python3 parse_manuscript.py` **only if you changed the prose** in `manuscript/`. On **Windows**, WeasyPrint needs the MSYS2 GTK runtime and a one-time `python build/win_fonts.py` for faithful body fonts — full notes in [`docs/README-rebuild.md`](docs/README-rebuild.md).
