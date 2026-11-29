@@ -1,0 +1,152 @@
+{
+  "synthetic": true,
+  "voice": "Flite SLT",
+  "duration_ms": 7005990,
+  "chapters": [
+    {
+      "title": "Introduction",
+      "start_ms": 0,
+      "end_ms": 128235
+    },
+    {
+      "title": "The World This Essay Divides",
+      "start_ms": 128235,
+      "end_ms": 222980
+    },
+    {
+      "title": "How to Read This Essay",
+      "start_ms": 222980,
+      "end_ms": 353450
+    },
+    {
+      "title": "Section 1. The Executive Answer",
+      "start_ms": 353450,
+      "end_ms": 624325
+    },
+    {
+      "title": "Section 1A. The Totals Behind the Shares",
+      "start_ms": 624325,
+      "end_ms": 853885
+    },
+    {
+      "title": "Section 2. One Identity, Three Lenses",
+      "start_ms": 853885,
+      "end_ms": 977850
+    },
+    {
+      "title": "Section 3. PPP Explained Slowly",
+      "start_ms": 977850,
+      "end_ms": 1185765
+    },
+    {
+      "title": "Section 4. Deep History, The Contested Origins",
+      "start_ms": 1185765,
+      "end_ms": 1444565
+    },
+    {
+      "title": "Section 5. Manufacturing, Not GDP",
+      "start_ms": 1444565,
+      "end_ms": 1589000
+    },
+    {
+      "title": "Section 6. The Market-Weight Era, Kotkin's Actual Canvas",
+      "start_ms": 1589000,
+      "end_ms": 1735320
+    },
+    {
+      "title": "Section 7. The Multiplier, Strip Out Population",
+      "start_ms": 1735320,
+      "end_ms": 1876730
+    },
+    {
+      "title": "Section 8. The Same Year, Measured Four Ways",
+      "start_ms": 1876730,
+      "end_ms": 2083720
+    },
+    {
+      "title": "Section 9. The FX Chapter, Japan and the Price-Level Clock",
+      "start_ms": 2083720,
+      "end_ms": 2201515
+    },
+    {
+      "title": "Section 10. Geopolitics (I), Who Really Paid for China's Rise",
+      "start_ms": 2201515,
+      "end_ms": 2465510
+    },
+    {
+      "title": "Section 11. Geopolitics (II), The Ruler Is a Weapon",
+      "start_ms": 2465510,
+      "end_ms": 2678710
+    },
+    {
+      "title": "Section 12. The Convergence Clock",
+      "start_ms": 2678710,
+      "end_ms": 2903630
+    },
+    {
+      "title": "Section 13. Technology, The Engine Under the Numbers",
+      "start_ms": 2903630,
+      "end_ms": 3110875
+    },
+    {
+      "title": "Section 14. The Future, Three Futures, and What to Watch",
+      "start_ms": 3110875,
+      "end_ms": 3309815
+    },
+    {
+      "title": "Section 15. The Actors, One by One",
+      "start_ms": 3309815,
+      "end_ms": 3599320
+    },
+    {
+      "title": "Section 16. Stepping Back, The Size of the Whole",
+      "start_ms": 3599320,
+      "end_ms": 3720665
+    },
+    {
+      "title": "Section 17. Claim Audit",
+      "start_ms": 3720665,
+      "end_ms": 3896800
+    },
+    {
+      "title": "Section 18. Conclusions",
+      "start_ms": 3896800,
+      "end_ms": 4075270
+    },
+    {
+      "title": "The Long View. Scenarios and Implications to 2050",
+      "start_ms": 4075270,
+      "end_ms": 5389085
+    },
+    {
+      "title": "Appendix A. Data & Methodology",
+      "start_ms": 5389085,
+      "end_ms": 5623195
+    },
+    {
+      "title": "Appendix B. The Reference Tables",
+      "start_ms": 5623195,
+      "end_ms": 6058345
+    },
+    {
+      "title": "Appendix C. Bibliography & Data-Source Urls",
+      "start_ms": 6058345,
+      "end_ms": 6239370
+    },
+    {
+      "title": "Appendix D. Colophon",
+      "start_ms": 6239370,
+      "end_ms": 6655665
+    },
+    {
+      "title": "Appendix E. The Project in Numbers",
+      "start_ms": 6655665,
+      "end_ms": 6663330
+    },
+    {
+      "title": "Appendix F. This Is a Living Document",
+      "start_ms": 6663330,
+      "end_ms": 7005990
+    }
+  ]
+}
