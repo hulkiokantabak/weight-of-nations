@@ -120,7 +120,7 @@ Re-run `python3 parse_manuscript.py` **only if you changed the prose** in `manus
 
 The author (Hulki Okan Tabak) gatekeeps the **canonical** release (a benevolent-dictator model): `main` and the official editions are the author's approved versions, but **anyone may fork, extend, translate, or open a pull request**. The one rule that governs every contribution — never state a GDP-share claim without labeling the **ruler**, the **source vintage**, and the **uncertainty** — and the contribution lanes are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Public macro-historical claims and their ruler-labeled verdicts live in [`data/claim-registry.md`](data/claim-registry.md).
 
-**Licence:** prose, figures, and data under **CC-BY-4.0**; code under **MIT** — see [`LICENSE.md`](LICENSE.md). **Cite** the dated edition you used; machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+**Licence:** original prose, figures and project data under **CC BY 4.0**; original code under **MIT**. Third-party data and other third-party material retain their own terms. See [`LICENSE.md`](LICENSE.md) for scope, attribution and the full MIT notice. **Cite** the dated edition you used; machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Provenance & Licence Note
 

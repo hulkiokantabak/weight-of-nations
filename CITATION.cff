@@ -6,7 +6,9 @@ abstract: >-
   A skeptical, reproducible data essay on five centuries of world-GDP shares, decomposing a
   nation's share of world GDP into population, price-level (the measuring ruler: nominal vs PPP),
   and the productivity multiplier. Published as fixed, dated editions for readers plus a living,
-  openly-licensed repository (data, chart code, claim registry, methodology) for researchers.
+  openly licensed repository. Version 9.0 uses October 2026 IMF WEO and November 2026 World Bank
+  WDI data. CC BY 4.0 applies to the original prose, figures and project data; original code is
+  MIT-licensed. Third-party materials retain their own terms; see LICENSE.md.
 authors:
   - family-names: Tabak
     given-names: Hulki Okan
@@ -22,8 +24,5 @@ keywords:
 version: "9.0"
 date-released: "2026-11-29"
 license: CC-BY-4.0
-notes: >-
-  Edition lineage: editions 1-7 were static documents; the eighth was the first living edition. The ninth uses October 2026 WEO and November 2026 WDI.
-  The canonical citable artifact is the dated PDF in book/ (or outputs/); the living source of
-  truth is the repository. Code is offered under MIT; prose and data under CC-BY-4.0
-  (recommended; the author confirms the final license — see LICENSE.md).
+url: "https://hulkiokantabak.github.io/weight-of-nations/releases/9/book.pdf"
+repository-code: "https://github.com/hulkiokantabak/weight-of-nations"

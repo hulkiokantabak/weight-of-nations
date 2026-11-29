@@ -6,6 +6,11 @@ a data essay: **patch** = typo/layout/metadata; **minor** = new data, no thesis 
 Every release is tagged; history is never silently overwritten. Each entry names the change and,
 for data, its source and ruler labels.
 
+## 29 November 2026 · Reading the ninth edition
+
+- Added a [reader essay](https://hulkiokantabak.github.io/weight-of-nations/changelog.html#what-the-ninth-edition-means) on the economic meaning of the revisions, with a two-page PDF.
+- Confirmed the license split for original project material and clarified third-party terms. Updated the website’s citation metadata so that the older external copies are not represented as the same edition. No dated book files or external editions changed.
+
 ## v9.0 — 29 November 2026 · reviewed data and publishing update
 
 - The October IMF projection for 2026 world GDP is US$128.0T at market rates and
