@@ -28,3 +28,11 @@ thead{background:var(--tint)}
 @media(max-width:23rem){th,td{padding:.4em .25em;line-height:1.4}}
 @media print{body{background:#fff;color:#000}.project-nav,.skip{display:none}header{padding:0;background:none}table{break-inside:avoid}}
 footer{border-top:1px solid var(--rule);padding:1.25rem 0 2rem;font-size:.9rem}
+
+#what-the-ninth-edition-means h2 { max-width: 24ch; }
+#what-the-ninth-edition-means h3 { margin-top: 1.65em; }
+#what-the-ninth-edition-means .essay-deck {
+  font-family: Fraunces, Georgia, serif; font-size: 1.2rem; font-style: italic;
+  color: #4f4337; padding-bottom: 1rem; border-bottom: 1px solid #bcaa94;
+}
+#what-the-ninth-edition-means .essay-sources { font-size: .92rem; }

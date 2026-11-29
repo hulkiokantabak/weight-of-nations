@@ -75,8 +75,10 @@ An old edition remains a complete, citable artifact even after a newer one ships
 
 ## Canonical control (what a fork can and cannot do)
 
-The licence (CC-BY-4.0) lets anyone fork, copy, translate, or re-publish — that is encouraged. But
-the **canonical** edition, the `main` branch, and the official site
+The original prose, figures, and project data may be reused under CC BY 4.0; the original
+code is MIT-licensed. For attribution, the MIT notice, and third-party exclusions, see
+[`LICENSE.md`](LICENSE.md). Forks and translations are welcome, but the **canonical** edition,
+the `main` branch, and the official site
 (`hulkiokantabak.github.io/weight-of-nations`) are altered **only by the author**. A fork is a
 separate repository: it may go its own way, but it cannot change this one or take over this site.
 Updating the canonical is the author's prerogative alone; `main` is branch-protected against
