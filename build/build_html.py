@@ -14,7 +14,7 @@ DATA_JS = json.dumps({
     "YEARS_LONG": D.YEARS_LONG, "LONG": D.LONG, "LONG_ORDER": D.LONG_ORDER, "LONG_CK": D.LONG_COLORKEY,
     "YEARS_MFG": D.YEARS_MFG, "MFG": D.MFG, "MFG_ORDER": D.MFG_ORDER, "MFG_CK": D.MFG_COLORKEY,
     "YEARS_NOM": D.YEARS_NOM, "NOM": D.NOM, "NOM_ORDER": D.NOM_ORDER, "NOM_CK": D.NOM_COLORKEY, "WEST": D.WEST_BLOC_NOM,
-    "YEARS_US": D.YEARS_US, "US_NOM": D.US_NOM,
+    "YEARS_US": D.YEARS_US, "US_NOM": D.US_NOM, "US_NOM_CUT": len(D.US_NOM_BENCHMARK),
     "YEARS_BLOC": D.YEARS_BLOC, "BLOC": D.BLOC, "BLOC_ORDER": D.BLOC_ORDER,
     "DELTA_ENT": D.DELTA_ENT, "DELTA_NOM": D.DELTA_NOM, "DELTA_PPP": D.DELTA_PPP,
     "YEARS_MULT": D.YEARS_MULT, "MULT": D.MULT, "MULT_ORDER": D.MULT_ORDER, "MULT_CK": D.MULT_COLORKEY,
@@ -262,9 +262,13 @@ const BUILD={
  long_area:()=>area('c_long_area',D.YEARS_LONG,D.LONG,D.LONG_ORDER,D.LONG_CK,100,20),
  mfg:()=>lines('c_mfg',D.YEARS_MFG,D.MFG,D.MFG_ORDER,D.MFG_CK,70,10,'pct'),
  nom:()=>{nomChart=lines('c_nom',D.YEARS_NOM,D.NOM,D.NOM_ORDER,D.NOM_CK,46,10,'pct');},
- us:()=>{const ch=new Chart(document.getElementById('c_us'),{type:'line',data:{labels:D.YEARS_US,datasets:[{label:'US nominal share',data:D.US_NOM,borderColor:COL.us,backgroundColor:hexA(COL.us,.08),borderWidth:2.6,fill:true,tension:.3,pointRadius:3.4,pointHoverRadius:6,pointBackgroundColor:COL.us,pointBorderColor:COL.card,pointBorderWidth:1.4}]},
-   options:{responsive:true,maintainAspectRatio:false,animation:ANIM,plugins:{legend:{display:false},tooltip:{...TIP,callbacks:{label:c=>'  US: '+c.parsed.y+'%'}},
-     annotation:false},scales:{x:{...xMono},y:yPct(58,10)}}});},
+ us:()=>{
+   const common={borderColor:COL.us,borderWidth:2.6,fill:false,tension:0,pointRadius:3.4,pointHoverRadius:6,pointBackgroundColor:COL.us,pointBorderColor:COL.card,pointBorderWidth:1.4};
+   new Chart(document.getElementById('c_us'),{type:'line',data:{labels:D.YEARS_US,datasets:[
+     {...common,label:'Early benchmarks (estimates)',borderDash:[5,4],data:D.US_NOM.map((v,i)=>i<D.US_NOM_CUT?v:null)},
+     {...common,label:'WDI, from 1960',data:D.US_NOM.map((v,i)=>i>=D.US_NOM_CUT?v:null)}]},
+     options:{responsive:true,maintainAspectRatio:false,animation:ANIM,plugins:{legend:LEG,tooltip:{...TIP,callbacks:{label:c=>'  '+c.dataset.label+': '+c.parsed.y+'%'}}},scales:{x:{...xMono},y:yPct(58,10)}}});
+ },
  bloc:()=>{const spec=[['West bloc \\u2014 nominal','us',false],['West bloc \\u2014 PPP','us',true],['China + India \\u2014 nominal','in',false],['China + India \\u2014 PPP','in',true]];
    const ds=spec.map(([k,col,dash])=>({label:k,data:D.BLOC[k],borderColor:COL[col],backgroundColor:COL[col],borderWidth:2.6,borderDash:dash?[5,4]:[],tension:.3,pointRadius:0,pointHoverRadius:5}));
    new Chart(document.getElementById('c_bloc'),{type:'line',data:{labels:D.YEARS_BLOC,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:ANIM,interaction:{mode:'index',intersect:false},
@@ -297,8 +301,8 @@ const BUILD={
        x:{min:0,max:lim,grid:GRID,border:{color:COL.rule},title:{display:true,text:'share of world population (%)',color:COL.ink_soft,font:{size:12}},ticks:{callback:v=>v+'%',color:COL.ink_faint}},
        y:{min:0,max:lim,grid:GRID,border:{color:COL.rule},title:{display:true,text:'share of world GDP, PPP (%)',color:COL.ink_soft,font:{size:12}},ticks:{callback:v=>v+'%',color:COL.ink_faint}}},
        plugins:{legend:{display:false},tooltip:{...TIP,filter:c=>c.datasetIndex===1,callbacks:{title:c=>c[0].raw.e,label:c=>'  pop '+c.parsed.x+'%  \\u00b7  PPP GDP '+c.parsed.y+'%'}}}},plugins:[LBL]});},
- jp:()=>{const spec=[['Japan \\u2014 nominal (market rates)','jp',false],['Japan \\u2014 PPP (real output)','ru',true]];
-   const data={'Japan \\u2014 nominal (market rates)':D.JP_NOM,'Japan \\u2014 PPP (real output)':D.JP_PPP};
+ jp:()=>{const spec=[['Japan \\u2014 nominal (market rates)','jp',false],['Japan \\u2014 PPP (constant 2021 international dollars)','ru',true]];
+   const data={'Japan \\u2014 nominal (market rates)':D.JP_NOM,'Japan \\u2014 PPP (constant 2021 international dollars)':D.JP_PPP};
    const ds=spec.map(([k,col,dash])=>({label:k,data:data[k],borderColor:COL[col],backgroundColor:COL[col],borderWidth:2.6,borderDash:dash?[5,3]:[],tension:.3,pointRadius:2.6,pointHoverRadius:5,pointBackgroundColor:COL[col],pointBorderColor:COL.card,pointBorderWidth:1.2}));
    new Chart(document.getElementById('c_jp'),{type:'line',data:{labels:D.JP_YEARS,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:ANIM,interaction:{mode:'index',intersect:false},
      scales:{x:{...xMono},y:yPct(20,5)},plugins:{legend:LEG,tooltip:{...TIP,callbacks:{label:c=>'  '+c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}}}});},
@@ -345,6 +349,7 @@ function wireWest(){const btn=document.getElementById('westBtn');if(!btn||btn._w
   btn.addEventListener('click',e=>{if(!nomChart)return;const on=btn.getAttribute('aria-pressed')==='true';
     if(on){const i=nomChart.data.datasets.findIndex(d=>d.label===W.label);if(i>-1)nomChart.data.datasets.splice(i,1);btn.setAttribute('aria-pressed','false');btn.textContent='+ Show the \\u201cWest\\u201d bloc (US + EU + UK + Japan)';}
     else{nomChart.data.datasets.push({...W});btn.setAttribute('aria-pressed','true');btn.textContent='\\u2013 Hide the \\u201cWest\\u201d bloc';}
+    nomChart.options.scales.y.max=on?46:82;
     nomChart.update();});}
 } // end if(typeof Chart!=='undefined') — chart setup is skipped when the CDN failed
 """

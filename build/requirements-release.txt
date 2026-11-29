@@ -1,0 +1,9 @@
+# Direct release dependencies. Keep these aligned with review and local rendering.
+weasyprint==68.1
+fonttools[woff]==4.61.1
+pypdf==6.21.4
+cairosvg==2.8.2
+pyspellchecker==0.9.0
+matplotlib==3.10.8
+numpy==2.3.5
+Pillow==13.0.0

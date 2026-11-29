@@ -14,6 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/project-nav.css">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="book">
@@ -44,8 +45,9 @@
   ],
   "about": ["Economic history", "GDP share", "Purchasing power parity", "Productivity"],
   "inLanguage": "en",
-  "bookEdition": "Eighth edition",
+  "bookEdition": "Ninth edition (9.0)",
   "datePublished": "2026",
+  "dateModified": "2026-11-29",
   "image": "https://hulkiokantabak.github.io/weight-of-nations/assets/og-card.jpg",
   "url": "https://hulkiokantabak.github.io/weight-of-nations/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -170,19 +172,27 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="wrap"><nav class="project-nav" aria-label="Project pages">
+  <a href="./" aria-current="page">Home</a>
+  <a href="edition.html">Read online</a>
+  <a href="changelog.html">Changelog</a>
+  <a href="previous-editions.html">Previous editions</a>
+</nav></div>
+
 <header class="hero">
   <div class="wrap hero-grid">
     <img class="cover" src="assets/cover-hero.jpg" width="760" height="1140" fetchpriority="high" decoding="async"
          alt="Book cover: a tall sailing ship at a stone quay on the left, a modern container ship and the Manhattan skyline on the right, beneath a faded world map; title in deep navy serif.">
     <div>
-      <span class="kicker">A data essay · economic history · eighth edition</span>
+      <span class="kicker">A data essay · economic history · ninth edition</span>
       <h1>The Shifting Weight<br><span class="of">of</span> Nations</h1>
       <p class="subtitle">GDP shares, population, and power in world history — five centuries of economic transformation.</p>
       <p class="payoff">Size is headcount; weight is productivity.</p>
       <div class="cta">
         <a class="btn btn-primary" href="edition.html">Read online →</a>
-        <a class="btn btn-ghost" href="https://github.com/hulkiokantabak/weight-of-nations/raw/main/outputs/the-shifting-weight-of-nations-with-cover.pdf">Download PDF</a>
-        <a class="btn btn-ghost" href="https://github.com/hulkiokantabak/weight-of-nations/raw/main/outputs/the-shifting-weight-of-nations-audio.pdf">Read-aloud (TTS)</a>
+        <a class="btn btn-ghost" href="releases/9/book.pdf">Download PDF</a>
+        <a class="btn btn-ghost" href="releases/9/narration.pdf">Read-aloud PDF</a>
+        <a class="btn btn-ghost" href="releases/9/voice.mp3">Listen (MP3)</a>
       </div>
       <p class="byline">Directed by Hulki Okan Tabak · written by Claude 4.8 and Hulki Okan Tabak</p>
     </div>
@@ -203,7 +213,7 @@
   <section class="wrap">
     <span class="kicker">Three ways in, one source</span>
     <h2>Read it the way that suits you.</h2>
-    <p class="lead">Every edition is rendered from a single source of truth — one data file, one manuscript — so the formats can never drift. Same essay, three formats.</p>
+    <p class="lead">Every edition is rendered from a single source of truth — one data file, one manuscript — so the formats can be checked together. Same essay, three formats.</p>
     <div class="editions">
       <article class="ed">
         <span class="tag">Read online · free</span>
@@ -215,16 +225,18 @@
       <article class="ed">
         <span class="tag">Print · PDF</span>
         <h3>The typeset book</h3>
-        <p class="rt">62 pages · to keep &amp; cite</p>
+        <p class="rt">with cover · to keep &amp; cite</p>
         <p>The same essay, typeset with the cover — to download, print, quote, and cite. Embedded figures and reference tables; the citable artifact.</p>
-        <a class="go" href="https://github.com/hulkiokantabak/weight-of-nations/raw/main/outputs/the-shifting-weight-of-nations-with-cover.pdf">Download the PDF →</a>
+        <a class="go" href="releases/9/book.pdf">Download the book with cover →</a>
+        <p><a href="releases/9/print.pdf">Print PDF without cover</a></p>
       </article>
       <article class="ed">
         <span class="tag">Read-aloud · TTS</span>
         <h3>For text-to-speech</h3>
         <p class="rt">spoken aloud · bring a TTS app</p>
         <p>Prose stripped of tables and figure scaffolding so a text-to-speech app (Speechify, Peech, or your screen reader) reads it cleanly aloud. A document for TTS, not a recorded audio track.</p>
-        <a class="go" href="https://github.com/hulkiokantabak/weight-of-nations/raw/main/outputs/the-shifting-weight-of-nations-audio.pdf">Download the TTS edition →</a>
+        <a class="go" href="releases/9/narration.pdf">Download the TTS edition →</a>
+        <p><a href="releases/9/narration.txt">Plain text</a> · <a href="releases/9/voice.mp3">English narration (synthetic voice, MP3)</a></p>
       </article>
     </div>
     <p class="start"><strong>Short on time?</strong> A 5-minute version is on <a href="https://medium.com/@hotabak/the-shifting-weight-of-nations-06056c434d2c">Medium</a> and <a href="https://hulkiokantabak.substack.com/p/the-shifting-weight-of-nations">Substack</a> — the argument and the key figures, condensed.</p>
@@ -234,12 +246,12 @@
     <span class="kicker">A living document</span>
     <h2>Dated to read, open to revise.</h2>
     <div class="status">
-      <span><b>Edition</b> Eighth · June 2026</span>
-      <span><b>Data</b> IMF WEO Apr 2026 · World Bank WDI 2024 · UN WPP 2024</span>
-      <span><a href="https://github.com/hulkiokantabak/weight-of-nations/blob/main/CHANGELOG.md">what changed →</a></span>
+      <span><b>Edition</b> 9.0 · <time datetime="2026-11-29">29 November 2026</time></span>
+      <span><b>Data</b> IMF WEO Oct 2026 · WDI Nov 2026 vintage (charts through 2024) · UN WPP 2024</span>
+      <span><a href="changelog.html">What changed →</a></span>
     </div>
-    <p class="lead">Three layers keep the claim honest: <strong>dated editions</strong> to quote and cite, a <strong>public repository</strong> as the openly-licensed source of truth, and a <strong>skill</strong> that codifies the reasoning. When a new IMF, World Bank, or UN release lands, the numbers change in one place — <code>build/data.py</code> — a 52-check suite re-runs, and every edition rebuilds. The argument, a method and a set of directions, does not expire when a denominator is revised.</p>
-    <p class="lead">Earlier editions are <strong>never overwritten</strong>: each is a dated <a href="https://github.com/hulkiokantabak/weight-of-nations/tags">tagged release</a>, and a new one stands beside the old. Anyone may read, copy, fork, or translate it under the licence below — <a href="https://github.com/hulkiokantabak/weight-of-nations/blob/main/CONTRIBUTING.md">here is how to update when new figures land</a>. But the canonical edition, <code>main</code>, and this site are altered <strong>only by the author</strong>: a fork can go its own way, it cannot take over the original.</p>
+    <p class="lead">Three layers keep the claim honest: <strong>dated editions</strong> to quote and cite, a <strong>public repository</strong> as the openly-licensed source of truth, and a <strong>skill</strong> that codifies the reasoning. When new source data arrives, the project reviews the effect on evidence and claims, reruns the consistency checks, and rebuilds the current formats together. The argument, a method and a set of directions, does not expire when a denominator is revised.</p>
+    <p class="lead">Earlier editions are <strong>never overwritten</strong>: each is a dated <a href="previous-editions.html">archived release</a>, and a new one stands beside the old. Anyone may read, copy, fork, or translate it under the licence below — <a href="https://github.com/hulkiokantabak/weight-of-nations/blob/main/CONTRIBUTING.md">here is how to update when new figures land</a>. But the canonical edition, <code>main</code>, and this site are altered <strong>only by the author</strong>: a fork can go its own way, it cannot take over the original.</p>
   </section>
 
   <section class="wrap">
@@ -264,7 +276,7 @@
     <div class="grid">
       <div>
         <h4>Cite this edition</h4>
-        <p>Hulki Okan Tabak, with Claude. <em>The Shifting Weight of Nations</em> (eighth edition, 2026).</p>
+        <p>Hulki Okan Tabak, with Claude. <em>The Shifting Weight of Nations</em> (ninth edition, 29 November 2026).</p>
         <p><a href="https://github.com/hulkiokantabak/weight-of-nations/blob/main/CITATION.cff">Machine-readable citation →</a></p>
       </div>
       <div>
@@ -276,16 +288,16 @@
         <h4>The project</h4>
         <p><a href="https://github.com/hulkiokantabak/weight-of-nations">Repository</a></p>
         <p><a href="https://github.com/hulkiokantabak/weight-of-nations/blob/main/CONTRIBUTING.md">Contribute / fork</a></p>
-        <p><a href="https://github.com/hulkiokantabak/weight-of-nations/tags">Version history</a></p>
+        <p><a href="changelog.html">Changelog</a> · <a href="previous-editions.html">Previous editions</a></p>
       </div>
       <div>
         <h4>Read it elsewhere</h4>
         <p><a href="https://play.google.com/store/books/details?id=S8_gEQAAQBAJ">Google Books</a> · <a href="https://hulkiokantabak.substack.com/p/the-shifting-weight-of-nations">Substack</a></p>
         <p><a href="https://medium.com/@hotabak/the-shifting-weight-of-nations-06056c434d2c">Medium</a> · <a href="https://x.com/hotabak/status/2061789739074597278">X</a> · <a href="https://www.linkedin.com/pulse/shifting-weight-nations-hulki-okan-tabak-5ilrf/">LinkedIn</a></p>
-        <p class="sub">Dated snapshots; the living version is here.</p>
+        <p class="sub">Dated snapshots; this refresh did not update Google Books or republish elsewhere.</p>
       </div>
     </div>
-    <p class="disclaimer">This is analysis and a public essay, <strong>not financial advice</strong>; the scenario coda is explicitly illustrative, not a forecast. GDP share is not identical to power — technology, institutions, energy, demographics, and political capacity decide how output becomes power. This page is a snapshot of the eighth edition; the living version is the repository.</p>
+    <p class="disclaimer">This is analysis and a public essay, <strong>not financial advice</strong>; the scenario coda is explicitly illustrative, not a forecast. GDP share is not identical to power — technology, institutions, energy, demographics, and political capacity decide how output becomes power. This site follows the living edition; earlier releases remain available in the archive.</p>
   </div>
 </footer>
 

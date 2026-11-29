@@ -42,7 +42,7 @@ thing that breaks the project.
 1. Source changed in the **right place only** — numbers in `build/data.py`, prose in the
    manuscript. **Never hand-edit a rendered edition.**
 2. New numbers recorded in `docs/source-research.md` with source, vintage, and URL.
-3. `cd build && python3 check_consistency.py` → **52 passed, 0 FAILED** (add a check if your
+3. `cd build && python3 check_consistency.py` → **0 FAILED** (add a check if your
    change implies a new standing rule).
 4. The three editions rebuild clean (re-run `parse_manuscript.py` only if prose changed).
 5. The change is classified **patch / minor / major** (see `docs/living-document.md` §9); a
@@ -58,21 +58,19 @@ When the IMF (April / October WEO), the World Bank (WDI), or the UN (WPP) publis
 2. **Re-pull the whole series from the new vintage** into `build/data.py` — never patch only the
    latest year, and never splice two vintages of the same ruler. Record the new numbers, with
    source and URL, in `docs/source-research.md`.
-3. `cd build && python check_consistency.py` → **52 passed, 0 FAILED**.
+3. `cd build && python check_consistency.py` → **0 FAILED**.
 4. Rebuild the editions: `python build_pdf.py && python build_html.py && python build_audio.py`
    (run `parse_manuscript.py` first **only** if you changed prose).
 5. Decide **decimals vs direction**: a refreshed denominator that leaves every *direction* intact
    is a *minor* release (bump the version, update `CHANGELOG.md`); a changed *direction* is a new
    analytical *edition* and goes through the review panel first.
-6. Bump the version, tag the release, and **open a pull request** — the living-update workflow
-   opens one automatically on a `build/data.py` change. The full ritual is in
+6. Bump the version, tag the release, and **open a pull request** — an authorized numbered review branch builds and commits all formats before the review and publication. The full ritual is in
    `skills/weight-of-nations-data-refresh`.
 
-## Editions are versioned, never overwritten
+## Editions are versioned, not replaced
 
 Every edition is a **tagged release** (`v8.0`, `v8.1`, …). A refresh adds a new tag; it does not
-erase the old one. The dated PDF and the data file at each tag stay readable on GitHub indefinitely,
-and the site links its [version history](https://github.com/hulkiokantabak/weight-of-nations/tags).
+erase the old one. The dated PDFs and data files are preserved in Git and linked from the site’s [Previous editions](https://hulkiokantabak.github.io/weight-of-nations/previous-editions.html).
 An old edition remains a complete, citable artifact even after a newer one ships.
 
 ## Canonical control (what a fork can and cannot do)

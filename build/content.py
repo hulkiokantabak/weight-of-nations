@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-# AUTO-GENERATED from the Seventh-Edition manuscript by parse_manuscript.py.
+# AUTO-GENERATED from the current manuscript by parse_manuscript.py.
 # Edit the manuscript + re-run the parser; do not hand-edit.
 SECTIONS = [{'k': 'masthead',
-  'kicker': 'A data essay · economic history · eighth edition',
+  'kicker': 'A data essay · economic history · ninth edition (version 9.0)',
   'h1': 'The Shifting Weight of Nations',
   'standfirst': '<i>Five centuries of world GDP, the two rulers that make the same country look mighty or modest, '
                 'and the one variable underneath them both.</i>',
@@ -12,7 +12,7 @@ SECTIONS = [{'k': 'masthead',
                 'youtube.com/watch?v=gBEdxb8ei_0'),
                ('Span', '1500–2026, with a 2050 demographic horizon'),
                ('Lenses', 'deep history · manufacturing · technology · geopolitics · the future'),
-               ('Edition', 'Eighth (first living edition) · June 2026'),
+               ('Edition', 'Ninth · v9.0 · November 2026'),
                ('Web', 'hulkiokantabak.github.io/weight-of-nations')]},
  {'k': 'argument',
   'hyp': "A nation's share of world GDP is not one number but three multiplied together — its share of the world's "
@@ -23,7 +23,7 @@ SECTIONS = [{'k': 'masthead',
   'approach': 'Separate the two rulers (market-rate nominal and price-adjusted PPP); add the population-adjusted '
               'multiplier that turns a share into a statement about prosperity; triangulate three datasets kept '
               "deliberately un-stitched — Maddison for deep history, World Bank WDI for the modern era, the IMF's "
-              'April 2026 vintage as a present-day marker; weigh every share against the world totals it is a '
+              'October 2026 vintage as a present-day marker; weigh every share against the world totals it is a '
               'fraction of; decompose the picture by bloc and by who-gained-and-lost; read every economy through all '
               'three lenses, country by country; and read every number for direction and order of magnitude, '
               'ruler-labelled, never for its decimals.',
@@ -35,24 +35,24 @@ SECTIONS = [{'k': 'masthead',
   't': '<i>Every share in these pages is a slice of three totals. Here they are first, before any country claims a '
        'fraction of them.</i>'},
  {'k': 'table',
-  'headers': ['The whole', 'Total (2026, IMF WEO April 2026)', 'The ruler it speaks'],
+  'headers': ['The whole', 'Total and reference year', 'The ruler it speaks'],
   'rows': [['<b>People</b>',
             '~8.2 billion (8.16bn in 2024 → ~9.66bn by 2050)',
-            'headcount — the denominator of the multiplier'],
+            'demographic scale — the matched WDI population supplies the multiplier denominator'],
            ['<b>World GDP at market exchange rates</b>',
-            '<b>$126.3 trillion</b> (current US dollars)',
+            '<b>$128.0 trillion</b> (current US dollars; 2026 IMF projection)',
             'nominal — financial command, imports, debt, reserves'],
            ['<b>World GDP at purchasing power parity</b>',
-            '<b>$222.8 trillion</b> (current international dollars)',
+            '<b>224.3 trillion</b> (current international dollars; 2026 IMF projection)',
             'PPP — real output valued at common prices']]},
  {'k': 'p',
-  't': 'The two GDP totals are the same world economy seen through the two rulers this essay keeps apart: $126.3 '
-       'trillion is what global output is worth at market exchange rates; $222.8 trillion is what it amounts to once '
-       'local price levels are equalised. The roughly <b>$96 trillion</b> between them is the price-level term from '
-       'the hypothesis, written at planetary scale — the world\'s "PPP uplift." Population is the third number and '
-       'the one that converts any share into a statement about how people actually live. Section 1A returns to these '
-       'totals in full, with the lane distinctions and the denominator warnings; everything in between is the story '
-       'of how the slices move.'},
+  't': 'The two GDP totals are the same world economy seen through the two rulers this essay keeps apart: $128.0 '
+       'trillion is what global output is worth at market exchange rates; 224.3 trillion current international '
+       'dollars is what it amounts to once local price levels are equalised. The roughly <b>96-trillion numerical '
+       "gap</b> between them is the price-level term from the hypothesis, written at planetary scale — the world's "
+       '"PPP uplift." Population is the third number and the one that converts any share into a statement about how '
+       'people actually live. Section 1A returns to these totals in full, with the lane distinctions and the '
+       'denominator warnings; everything in between is the story of how the slices move.'},
  {'k': 'section', 'num': 'Reading', 'title': 'How to Read This Essay'},
  {'k': 'p',
   't': 'Most confusion in this subject comes from one mistake: letting a single GDP number do three different jobs. '
@@ -109,19 +109,20 @@ SECTIONS = [{'k': 'masthead',
        'different layers of power. A serious account must keep them apart long enough to see how they interact.'},
  {'k': 'table',
   'headers': ['Entity', 'Nominal %', 'PPP %', 'Population %', 'Nominal ×', 'PPP ×'],
-  'rows': [['United States', '26.34', '15.07', '4.23', '6.23', '3.56'],
-           ['EU-27', '17.88', '14.36', '5.59', '3.20', '2.57'],
-           ['EU-27 + UK', '21.25', '16.49', '6.45', '3.29', '2.56'],
-           ['United Kingdom', '3.38', '2.14', '0.86', '3.93', '2.48'],
-           ['China', '17.17', '19.72', '17.51', '0.98', '1.13'],
-           ['India', '3.58', '8.36', '18.03', '0.20', '0.46'],
-           ['Japan', '3.69', '3.35', '1.54', '2.40', '2.18'],
-           ['Russia', '1.96', '3.57', '1.78', '1.10', '2.00']]},
+  'rows': [['United States', '26.24', '14.78', '4.18', '6.28', '3.54'],
+           ['EU-27', '17.46', '14.05', '5.53', '3.16', '2.54'],
+           ['EU-27 + UK', '20.77', '16.17', '6.38', '3.26', '2.53'],
+           ['United Kingdom', '3.31', '2.12', '0.85', '3.89', '2.50'],
+           ['China', '16.77', '19.29', '17.31', '0.97', '1.11'],
+           ['India', '3.37', '7.84', '17.82', '0.19', '0.44'],
+           ['Japan', '3.75', '3.38', '1.52', '2.46', '2.22'],
+           ['Russia', '1.96', '3.52', '1.76', '1.11', '1.99']]},
  {'k': 'p',
-  't': '<i>World Bank WDI country-sum, 2024. Nominal × is market-weight per person; PPP × is real-output per person '
-       'relative to the world average. China is huge on PPP but only just above the world average per person. India '
-       'is huge in people and potential but still below half the world average per person. The US is smaller than '
-       'China on PPP aggregate output but much richer and more financially weighty per person.</i>'},
+  't': '<i>World Bank WDI 11 November 2026 vintage, 2024 observations. Official WLD denominators; PPP is in constant '
+       '2021 international dollars. Nominal × is market-weight per person; PPP × is real-output per person relative '
+       'to the world average. China is huge on PPP but only just above the world average per person. India is huge '
+       'in people and potential but still below half the world average per person. The US is smaller than China on '
+       'PPP aggregate output but much richer and more financially weighty per person.</i>'},
  {'k': 'section', 'num': 'Section 1A', 'title': 'The Totals Behind the Shares'},
  {'k': 'lede', 't': '<i>Percentages need denominators; the denominators are world GDP and world population.</i>'},
  {'k': 'p',
@@ -130,11 +131,11 @@ SECTIONS = [{'k': 'masthead',
        'But the denominator itself has changed radically, and it is measured by the same two rulers as everything '
        'else.'},
  {'k': 'p',
-  't': '<b>The market-priced world.</b> In the IMF WEO April 2026 marker, world nominal GDP is about <b>$126.3 '
+  't': '<b>The market-priced world.</b> In the IMF WEO October 2026 marker, world nominal GDP is about <b>$128.0 '
        'trillion</b> in current US dollars. That is the market-exchange-rate world: dollars, imports, external '
        'finance, reserve assets, sanctions exposure, and global pricing.'},
  {'k': 'p',
-  't': '<b>The common-priced world.</b> In the same vintage, world GDP at PPP is about <b>$222.8 trillion</b> in '
+  't': '<b>The common-priced world.</b> In the same vintage, world GDP at PPP is about <b>224.3 trillion</b> in '
        'current international dollars. That is the common-price world — real domestic output adjusted for local '
        'price levels. It is larger because many goods and services in lower-income economies cost less than their '
        'market exchange rates imply.'},
@@ -147,30 +148,28 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'table',
   'headers': ['Measure', 'Current total', 'Source lane', 'Interpretation'],
   'rows': [['World nominal GDP',
-            '$126.3 trillion',
-            'IMF WEO April 2026, 2026 projection, current US dollars',
+            '$128.0 trillion',
+            'IMF WEO October 2026, 2026 projection, current US dollars',
             'Market-exchange-rate denominator for financial command, imports, dollar debt, valuation, sanctions.'],
            ['World GDP at PPP',
-            '$222.8 trillion',
-            'IMF WEO April 2026, 2026 projection, current international dollars',
+            '224.3 trillion',
+            'IMF WEO October 2026, 2026 projection, current international dollars',
             'Real-output denominator at common prices. Not spendable FX; a statistical purchasing-power dollar.'],
            ['World population',
             '8.16bn (2024) → ~9.66bn (2050) → peak ~10.3bn (2080s)',
             'UN WPP 2024, medium variant',
-            'The denominator for the multiplier. Growth slows, but the world still adds ~1.5bn people by 2050.'],
-           ['Report internal lane',
-            '~$110T nominal; ~$170T PPP (constant 2021 int\\$, ≈$195T current); 8.05bn — 2024',
-            'WDI/QoG country-sum',
-            'Used for the internal share and multiplier arithmetic, against a single common denominator.']]},
+            'A separate demographic benchmark. Growth slows, but the world still adds ~1.5bn people by 2050.'],
+           ['Matched analytical snapshot',
+            '$111.67T nominal; 174.16T PPP (constant 2021 int\\$); 8.14bn — 2024',
+            'World Bank WDI, 11 November 2026',
+            'Official world aggregates provide the common denominators for shares and multipliers.']]},
  {'k': 'p',
-  't': '<b>Denominator warning.</b> This report carries two modern denominators and keeps them apart by design. '
-       'Official IMF/World Bank world aggregates are best for a current global total; the WDI/QoG country-sum '
-       'denominator is best for the internal share arithmetic, because every entity is then measured against the '
-       'same source lane. The two are close enough for the argument but not identical — a few tenths of a percentage '
-       'point apart. A third lane, the WDI <b>constant 2021 international-dollar</b> series (~$170T for 2024), '
-       'values real output at a fixed benchmark and is lower again. These three PPP totals — $222.8T (2026 current), '
-       '~$195T (2024 current), ~$170T (2024 constant-2021) — answer different questions and are never spliced into '
-       'one line.'},
+  't': '<b>Denominator warning.</b> The modern shares and multipliers use the World Bank’s official world aggregates '
+       'and a fixed EU-27 grouping, all from the November 2026 WDI vintage. The UN headcount above anchors the '
+       'demographic view; it is not the multiplier denominator. These three PPP totals answer different questions: '
+       '224.3 trillion current international dollars (IMF 2026 projection), 199.81 trillion current international '
+       'dollars (WDI 2024 scale), and 174.16 trillion constant-2021 international dollars (WDI 2024 real-output '
+       'arithmetic). They are never spliced into one line.'},
  {'k': 'section', 'num': 'Section 2', 'title': 'One Identity, Three Lenses'},
  {'k': 'lede', 't': '<i>Before the curves, the algebra — because it is the whole argument in one line.</i>'},
  {'k': 'p', 't': "Any country's share of world output can be written as the product of three ratios:"},
@@ -254,7 +253,8 @@ SECTIONS = [{'k': 'masthead',
   'sub': '',
   'caption': 'PPP-style world GDP shares at benchmark years, 1500–2024, shown as benchmark bars (honest about where '
              'data exists) so the agrarian-Asia → Western-surge → Asian-re-convergence rotation is visible without '
-             'inventing decades nobody measured.'},
+             'inventing decades nobody measured. Maddison-style historical benchmarks; 2024 uses a separate WDI '
+             'bridge.'},
  {'k': 'fig',
   'key': 'long_area',
   'num': 'Fig. 02',
@@ -347,7 +347,7 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'p',
   't': 'The modern period is where the soundbites live and where ruler confusion does the most damage. On market '
        'exchange rates the US runs from a postwar ~40% (1960) down toward a long-run ~25% — jaggedly, because '
-       "exchange rates whip the figure around. Japan's 1995 spike to ~18% is the super-yen and the asset bubble, not "
+       "exchange rates whip the figure around. Japan's 1994 peak to ~18% is the super-yen and the asset bubble, not "
        'real output doubling; the "lost decades" and a strong dollar then more than halve it. Europe\'s path wobbles '
        'with the euro. China is the one secular climb — under 2% in 1990, a peak near 18% in 2021, easing since. '
        'India barely moves on this ruler until very recently. Toggle the West bloc and the headline appears: the '
@@ -375,7 +375,8 @@ SECTIONS = [{'k': 'masthead',
   'num': 'Fig. 06',
   'title': 'Income relative to the world average, PPP, 1820–2024',
   'sub': '',
-  'caption': 'GDP share ÷ population share; the dashed line is the world mean (1.0).'},
+  'caption': 'GDP share ÷ population share; the dashed line is the world mean (1.0). Historical benchmarks and '
+             'distinct 2024 WDI bridge.'},
  {'k': 'p',
   't': 'The multiplier is the most intuitive and most neglected measure in the conversation. It is simply GDP share '
        'divided by population share. A country with 25 percent of world GDP and 5 percent of world population '
@@ -385,14 +386,15 @@ SECTIONS = [{'k': 'masthead',
   't': "The multiplier turns size into prosperity, and it turns the rise of Asia into a more precise story. China's "
        '"mighty" 33% of 1820 was a multiplier of just 0.9 — its people sat at, even slightly below, the world '
        'average. It then crashed to 0.2 across the century of humiliation and the Mao era, and has only just clawed '
-       'back to about 1.1. India is at ~0.46: real progress, still under half the world average, a stage behind '
-       'China. Meanwhile the US (≈3.6×) and Western Europe (≈2.7×) have sat three to four times above the mean for '
-       "over a century, and Japan's leap from ~0.9 to ~3 is the postwar miracle in a single line."},
+       'back to about 1.1. India is at ~0.44: real progress, still under half the world average, a stage behind '
+       'China. The US modern endpoint is 3.54×. The historical Western Europe line is not today’s EU-27: the two are '
+       'different groups. Japan’s leap from ~0.9 to ~3 in the historical benchmarks is the postwar miracle in a '
+       'single line.'},
  {'k': 'pull',
   't': '<b>The rise of Asia in size is largely population weight returning. The rise of Asia in prosperity has '
        'barely begun.</b>'},
  {'k': 'p',
-  't': "It is worth pausing on what a multiplier of 0.46 means, because the decimal hides a person. India's figure "
+  't': "It is worth pausing on what a multiplier of 0.44 means, because the decimal hides a person. India's figure "
        'is a distance: between a life in Munich and a life in Bihar, between a clinic with an MRI and a clinic with '
        "a queue, multiplied across one and a half billion people. China's climb from 0.2 to 1.1 is the largest "
        "movement of human beings out of poverty in recorded history — and it still only reaches the world's middle. "
@@ -406,13 +408,14 @@ SECTIONS = [{'k': 'masthead',
   'num': 'Fig. 07',
   'title': 'Nominal vs PPP share of world GDP, 2024',
   'sub': '',
-  'caption': 'Darker bar = market exchange rates, lighter = PPP.'},
+  'caption': 'Darker bar = market exchange rates, lighter = PPP. PPP is in constant 2021 international dollars.'},
  {'k': 'p',
   't': 'Switching from market rates to PPP lowers the share of high-price economies — the US (26→15), the EU '
-       '(18→14), Japan, the UK — and raises the share of lower-price, populous ones — China (17→20, overtaking the '
-       'US), India (3.6→8.4), Russia. This is why Kotkin\'s "Europe ≈ 17%" matches the PPP figure for Europe while '
-       'his "Japan 18%" and "US 25%" use the nominal one. Both columns are correct; they answer different questions '
-       '— financial weight on the dark bars, real output on the light.'},
+       '(18→14), Japan, the UK — and raises the share of lower-price, populous ones — China (17→19, overtaking the '
+       'US), India (3.4→7.8), Russia. This is why Kotkin\'s "Europe ≈ 17%" is closer to the 2024 PPP figure for the '
+       'fixed EU-27 plus UK than to its nominal figure, while his "Japan 18%" and "US 25%" use the nominal ruler. '
+       'Both columns are correct; they answer different questions — financial weight on the dark bars, real output '
+       'on the light.'},
  {'k': 'fig',
   'key': 'gap24',
   'num': 'Fig. 08',
@@ -420,13 +423,14 @@ SECTIONS = [{'k': 'masthead',
   'sub': '',
   'caption': 'Nominal share minus PPP share, percentage points; positive = nominal-heavy, negative = PPP-lifted.'},
  {'k': 'p',
-  't': 'Stack those two columns into a single bar per country and the gap becomes a number in its own right — the '
-       'cleanest one-glance map of who the dollar flatters and whom PPP lifts. Positive bars are economies that look '
-       'bigger in dollars than in real volume: the United States most of all (+11.3 points), where high domestic '
-       'prices and the reserve-currency premium inflate the dollar value of output; then Europe and the UK. Negative '
-       'bars are economies PPP lifts: India (−4.8), China (−2.5), and Russia. The size of each bar is, in effect, '
-       'the price-level term from the opening identity, read off one economy at a time. It is also a preview of the '
-       "convergence clock: a converging country's positive gap grows as its prices rise toward the frontier's."},
+  't': 'Subtract those two columns to get a single bar per country and the gap becomes a number in its own right — '
+       'the cleanest one-glance map of who the dollar flatters and whom PPP lifts. Positive bars are economies that '
+       'look bigger in dollars than in real volume: the United States most of all (+11.46 points), where high '
+       'domestic prices and the reserve-currency premium inflate the dollar value of output; then Europe and the UK. '
+       'Negative bars are economies PPP lifts: India (−4.47), China (−2.52), and Russia. The size of each bar is, in '
+       'effect, the price-level term from the opening identity, read off one economy at a time. It is also a preview '
+       "of the convergence clock: a converging country's positive gap grows as its prices rise toward the "
+       "frontier's."},
  {'k': 'fig',
   'key': 'mult24',
   'num': 'Fig. 09',
@@ -435,19 +439,19 @@ SECTIONS = [{'k': 'masthead',
   'caption': 'The fulcrum is China.'},
  {'k': 'p',
   't': "If the ruler changed only the totals, every pair would scale together. It doesn't — and one country flips "
-       'sides. On the nominal ruler the US looks like a 6.2× colossus; on PPP it is a still-formidable but humbler '
-       '3.6×. The UK and Russia move most in proportion. But the verdict for almost every economy survives the '
-       'switch — except China, at 0.98× nominal and 1.13× PPP. On one ruler the average Chinese citizen is just '
+       'sides. On the nominal ruler the US looks like a 6.3× colossus; on PPP it is a still-formidable but humbler '
+       '3.5×. The UK and Russia move most in proportion. But the verdict for almost every economy survives the '
+       'switch — except China, at 0.97× nominal and 1.11× PPP. On one ruler the average Chinese citizen is just '
        'below the world mean; on the other, just above. The single most consequential country on earth straddles the '
-       'parity line, and which side it lands on is a measurement choice. India, at 0.20× nominal and 0.46× PPP, is '
+       'parity line, and which side it lands on is a measurement choice. India, at 0.19× nominal and 0.44× PPP, is '
        'unambiguously below on either.'},
  {'k': 'fig',
   'key': 'scatter24',
   'num': 'Fig. 10',
   'title': 'Population weight vs real-output weight, 2024',
   'sub': '',
-  'caption': 'The multiplier, drawn as a map: the diagonal is parity, and the vertical distance from it is the '
-             'multiplier.'},
+  'caption': 'The multiplier, drawn as a map: the diagonal is parity, and the slope from the origin to each dot is '
+             'its multiplier.'},
  {'k': 'p',
   't': 'The United States, Europe, Japan and the UK float high above the line on small populations — the frontier '
        'economies. China sits almost exactly on it, the giant that has reached the middle. India sits far below and '
@@ -460,14 +464,14 @@ SECTIONS = [{'k': 'masthead',
   'num': 'Fig. 11',
   'title': 'Japan, the warning label: one country, two rulers, 1990–2024',
   'sub': '',
-  'caption': 'Solid = nominal, dashed = PPP.'},
+  'caption': 'Solid = nominal, dashed = PPP. PPP is in constant 2021 international dollars.'},
  {'k': 'p',
   't': 'The Japan claim is the cleanest warning label in the whole debate. Its nominal share peaks at about 18 '
        'percent in 1994 — the super-yen and the asset bubble capitalising Japanese output at a world-market price — '
-       'then more than halves as the bubble deflates and the dollar strengthens. The PPP line never crosses ~8 '
-       'percent and slides quietly to ~3.4 percent today. The gap between the two is the currency-and-price-level '
-       'premium, not a doubling of real output. Japan is the cleanest proof in the essay that a number can halve on '
-       'one ruler while the thing it claims to measure — real output per person — barely moves.'},
+       'then more than halves as the bubble deflates and the dollar strengthens. The constant-2021 PPP line peaks at '
+       '7.66 percent in 1991 and falls to about 3.4 percent in 2024. On the separate current-PPP series the 1991 '
+       'peak is 8.60 percent; that series is not plotted here. Japan lost real-output share too, but the nominal '
+       'mountain makes the fall look steeper. Neither series by itself tells us how real output per person changed.'},
  {'k': 'p',
   't': 'The right revision is to refuse the habit of treating nominal GDP as a sloppy measure. Nominal GDP is the '
        'correct measure for certain questions: imports, external debt, reserves, dollar finance, market '
@@ -497,7 +501,7 @@ SECTIONS = [{'k': 'masthead',
   'num': 'Fig. 12',
   'title': 'US-plus-allies vs China-plus-India, both rulers, 1990–2024',
   'sub': '',
-  'caption': 'WDI country-sum; solid = nominal, dashed = PPP.'},
+  'caption': 'WDI official world aggregate; solid = nominal, dashed = PPP.'},
  {'k': 'fig',
   'key': 'delta',
   'num': 'Fig. 13',
@@ -505,15 +509,15 @@ SECTIONS = [{'k': 'masthead',
   'sub': '',
   'caption': 'Change in percentage points; darker = nominal, lighter = PPP.'},
  {'k': 'p',
-  't': 'On the nominal ruler the industrial-allied bloc — US + EU + UK + Japan — falls from about 76% to 51% of '
-       'world GDP since 1990, while China + India climb from ~3% to ~21%. On PPP the bloc falls further (59% → 35%) '
-       'and China+India rise higher (7% → 28%), because PPP reweights lower-price economies up. Either way the bloc '
-       'lost roughly a quarter of the world. But the decomposition overturns the lazy version of "Western decline." '
-       'China gained ~16 points on both rulers. The losers are Europe (EU+UK, −13 points on both) and Japan (−11 '
-       'nominal). <b>The United States is nearly flat in nominal terms (−1.1) — it held its quarter of the world for '
-       "four decades — and only lower on PPP (−6.5) because everyone's PPP slice was diluted by the populous "
-       'risers.</b> The headline "the West is in relative decline" is accurate; the sub-headline "and the United '
-       'States is the part that declined" is not. America held its ground; its allies ceded theirs.'},
+  't': 'On the nominal ruler the industrial-allied bloc — US + fixed EU-27 + UK + Japan — falls from about 73% to '
+       '51% of world GDP from 1990 to 2024, while China + India climb from ~3% to ~20%. On constant-2021 PPP the '
+       'bloc falls from ~53% to ~34% and China + India climb from ~6% to ~27%. The decomposition still overturns the '
+       'lazy version of “Western decline.” China gained roughly 15 to 16 percentage points on the two rulers; the '
+       'EU-27 and UK together lost about 12 nominal points and 11 PPP points; Japan lost about 10 nominal points. '
+       'The US held roughly a quarter on the nominal ruler (25.94% to 26.24%, up 0.30 points), while its PPP share '
+       'fell 3.77 points. The previous edition showed a small nominal fall. The sign changed with the revised source '
+       'and denominator, but neither result is evidence that the United States gained or lost substantial nominal '
+       'ground over those endpoints.'},
  {'k': 'p',
   't': 'That asymmetry — patron stable, clients shrinking — is the geopolitically loaded fact under all the '
        'arithmetic, and it cuts two ways. A patron whose allies shrink gains in relative standing but loses the very '
@@ -596,10 +600,11 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'p',
   't': 'The mechanism has a name, the <b>Balassa–Samuelson effect</b>, and the intuition is simple. Poor, '
        'fast-growing economies have cheap non-tradable services — the haircut, the bus ride, the meal — so their PPP '
-       'output looks much larger than their nominal output (China: 19.7% PPP versus 17.2% nominal; India: 8.4% '
-       'versus 3.6%). As they get richer, productivity in their tradable sectors rises, wages rise across the whole '
+       'output looks much larger than their nominal output (China: 19.3% PPP versus 16.8% nominal; India: 7.8% '
+       'versus 3.4%). As they get richer, productivity in their tradable sectors rises, wages rise across the whole '
        'economy, and the price level rises with them — so their nominal share climbs toward their PPP share. The gap '
-       'between the two rulers, in other words, is a clock: it measures how far a country still has to travel.'},
+       'between the two rulers, in other words, is a clock: it suggests how far a country may still have to travel; '
+       'it is not a timetable.'},
  {'k': 'p',
   't': "This reframes the essay's ending. For a converging economy the gap closes from below as prosperity rises — "
        "China's nominal share will drift up toward its PPP share over the coming decades even on unchanged real "
@@ -625,9 +630,9 @@ SECTIONS = [{'k': 'masthead',
        'sweeps only its multiplier, so the steepness of the line is the population base. India and China have far '
        'the steepest slopes — roughly a sixth of humanity each — so a one-point gain in the multiplier adds about 18 '
        'points of world share for either, against barely 4 for the United States on a twentieth of the people. What '
-       'makes India specifically the swing variable is where it starts: at 0.46× it has the most room to climb, and '
-       'a young workforce to climb with, while China at 1.13× has already reached the middle and is aging. Lift '
-       'India from 0.46× to merely the world average and its share roughly doubles, from ~8% toward ~18% — the '
+       'makes India specifically the swing variable is where it starts: at 0.44× it has the most room to climb, and '
+       'a young workforce to climb with, while China at 1.11× has already reached the middle and is aging. Lift '
+       'India from 0.44× to merely the world average and its share roughly doubles, from ~8% toward ~18% — the '
        'single largest latent move on the board.'},
  {'k': 'p',
   't': "The second force is the one this essay — like Kotkin's omission of India — has itself under-weighted until "
@@ -736,16 +741,16 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'lede', 't': '<i>Six readings off the same two rulers, each read through share, ruler, and multiplier.</i>'},
  {'k': 'country',
   'items': [('United States',
-             '26.3% nominal · 15.1% PPP · 4.2% of people · ×6.2 / ×3.6',
+             '26.2% nominal · 14.8% PPP · 4.2% of people · ×6.28 / ×3.54',
              'The anomaly the whole essay keeps circling. America holds about a quarter of world output at market '
-             'rates on roughly one twenty-fifth of its people, and it is the one rich economy that did not cede '
-             'ground as China rose. None of that is a population story; it is the compounding of a century and a '
-             'half at the energy-and-knowledge frontier, plus the quiet flattery of pricing the world in the unit '
-             'you print. Its forward question is whether the next general-purpose technology keeps lifting US '
+             'rates on roughly one twenty-fifth of its people; among the industrial allies shown here, its nominal '
+             'share held up as China rose. None of that is a population story; it is the compounding of a century '
+             'and a half at the energy-and-knowledge frontier, plus the quiet flattery of pricing the world in the '
+             'unit you print. Its forward question is whether the next general-purpose technology keeps lifting US '
              'productivity, or whether fiscal strain and a narrowing of the gains hollow the multiplier out while '
              'the dollar still says otherwise.'),
             ('China',
-             '17.2% nominal · 19.7% PPP · 17.5% of people · ×0.98 / ×1.13',
+             '16.8% nominal · 19.3% PPP · 17.3% of people · ×0.97 / ×1.11',
              'The only major economy that changes sides of the parity line depending on the ruler. Its PPP output is '
              'now the largest on earth, and its climb from a 0.2 multiplier to 1.1 is the largest movement of people '
              "toward the world's middle in recorded history; but 1.1 is the middle, not the frontier. China has done "
@@ -753,16 +758,16 @@ SECTIONS = [{'k': 'masthead',
              'and now meets the part the curves have always punished: turning catch-up into frontier productivity '
              'before aging, debt, and a closed capital account close the window.'),
             ('India',
-             '3.6% nominal · 8.4% PPP · 18.0% of people · ×0.20 / ×0.46',
+             '3.4% nominal · 7.8% PPP · 17.8% of people · ×0.19 / ×0.44',
              'Not a small economy — a very large one with a low floor. India already holds more than a sixth of '
-             'humanity and more than a twelfth of world output on PPP, yet sits below half the world average per '
+             'humanity and close to a twelfth of world output on PPP, yet sits below half the world average per '
              'person, a clear stage behind China on every ruler. That gap is precisely why it is the wildcard: with '
              'a base this large, even a modest rise in output per head moves the whole world pie, and its young '
              'workforce is the demographic wind no aging giant has. Whether that potential becomes weight turns on '
              'the unglamorous machinery of productivity — human capital, reliable power, female labour-force '
              'participation, manufacturing depth — not on the headcount it already holds.'),
-            ('Europe + the UK',
-             '21.3% nominal · 16.5% PPP · 6.5% of people · ×3.2 / ×2.6',
+            ('EU-27 + UK',
+             '20.8% nominal · 16.2% PPP · 6.4% of people · ×3.26 / ×2.53',
              'Rich, not poor, and smaller in relative share than the nominal charts of the 1990s suggest. The bloc '
              'still runs a PPP multiplier above 2.5, with deep human capital, advanced manufacturing, and regulatory '
              'reach; what it lacks is the population weight of a continental rival and the frontier-scale technology '
@@ -771,13 +776,13 @@ SECTIONS = [{'k': 'masthead',
              'latent capacity — in defence, energy, and digital — into renewed productivity, or settle into a '
              'dignified plateau.'),
             ('Japan',
-             '3.7% nominal · 3.4% PPP · 1.5% of people · ×2.4 / ×2.2',
+             '3.8% nominal · 3.4% PPP · 1.5% of people · ×2.46 / ×2.22',
              'The warning label of the whole debate, and it should be taught as one. The famous fall "from 18% to '
              '4%" is almost entirely a nominal-ruler story — the 1990s super-yen and asset bubble unwinding, plus '
              "slow growth — and Japan's PPP share never resembled that mountain. Strip the currency away and what "
              'remains is an advanced, high-multiplier economy that stopped growing its share, not a collapse.'),
             ('Russia',
-             '2.0% nominal · 3.6% PPP · 1.8% of people · ×1.10 / ×2.00',
+             '2.0% nominal · 3.5% PPP · 1.8% of people · ×1.11 / ×1.99',
              'The reminder that GDP share bounds power without defining it. Russia looks markedly larger on PPP than '
              'nominal — cheap domestic prices nearly double its multiplier — which is the right ruler for soldiers, '
              'fuel, and steel paid for at home, and the wrong one for imported chips, jet engines, and dollar '
@@ -801,13 +806,13 @@ SECTIONS = [{'k': 'masthead',
   'caption': "World population 1900–2024 with the UN's median projection; world GDP at current prices, nominal and "
              'PPP. Current-dollar terms, a different lane from Figure 15.'},
  {'k': 'p',
-  't': 'World output in 2024 was about $110 trillion at market exchange rates, and roughly $195 trillion at '
-       'purchasing-power parity in current international dollars — the same two rulers, now laid against the planet. '
-       "About 8.2 billion people produced it. On the IMF's April 2026 path both totals rise further, toward roughly "
-       '<b>$126 trillion nominal and $223 trillion PPP</b> for 2026. Population climbed from about 1.65 billion in '
-       '1900 to 8.2 billion in 2024 and is projected near 9.7 billion by 2050, peaking around 10.3 billion in the '
-       '2080s before turning down. Most of the growth still to come is African — the next missing giant, being born '
-       "where the essay's demography pointed."},
+  't': 'World output in 2024 was about $112 trillion at market exchange rates and 200 trillion current international '
+       'dollars at PPP — the same two rulers, now laid against the planet. About 8.2 billion people produced it on '
+       'the UN’s demographic estimate. On the IMF’s October 2026 projection both output totals are higher, at $128.0 '
+       'trillion nominal and 224.3 trillion current international dollars at PPP. Population climbed from about 1.65 '
+       'billion in 1900 to 8.2 billion in 2024 and is projected near 9.7 billion by 2050, peaking around 10.3 '
+       'billion in the 2080s before turning down. Most of the growth still to come is African — the next missing '
+       'giant, being born where the essay’s demography pointed.'},
  {'k': 'p',
   't': 'Hold the two pictures together and the claim is visible in one sweep. Across five centuries the headcount '
        'rose roughly fourteenfold; real output rose more than a hundredfold. Output ran far ahead of population, and '
@@ -830,24 +835,25 @@ SECTIONS = [{'k': 'masthead',
             '~40% by 1960, but only ~27% on PPP around 1950. The "anomaly" framing is exactly right.'],
            ['Japan: ~18% → ~4%',
             'Nominal',
-            '<b>Holds.</b> Peak ~18% in 1994 (super-yen + bubble); ~3.7% in 2024. On PPP, Japan never exceeded ~8% — '
-            'most of the "fall" is currency unwinding plus slow growth.'],
+            '<b>Holds.</b> Nominal peak 18.19% in 1994 and 3.75% in 2024. The constant-2021 PPP peak is 7.66% in '
+            '1991; the separate current-PPP peak is 8.60% that year. A loss of market weight is not an equivalent '
+            'loss of real output.'],
            ['Europe (incl. UK): ~30% (1992) → ~17%',
             'Mixed',
-            '<b>Roughly holds, but blended.</b> The "~17%" matches PPP for Europe; nominal EU+UK today is closer to '
-            '~21%. The "~30% in 1992" is nominal. Two rulers in one sentence.'],
+            '<b>Roughly holds, but blended.</b> For the fixed EU-27 plus UK the 2024 figures are ~21% nominal and '
+            '~16% constant-2021 PPP. The earlier “~30%” uses nominal GDP. Name the grouping as well as the ruler.'],
            ['China ≈ 40% before the 1800s',
             'PPP',
             "<b>High-end estimate.</b> Maddison's GDP peak for China is closer to a third (~33% in 1820). The bigger "
             'figure is often the manufacturing share, not GDP. Contested on level and timing.'],
            ['US: 5% of population, 25% of GDP',
             'Both',
-            '<b>Holds.</b> Multiplier ≈ 6 nominal, ≈ 3.6 PPP. The US is ~4.2% of world population — so the '
+            '<b>Holds.</b> Multiplier ≈ 6 nominal, ≈ 3.5 PPP. The US is ~4.2% of world population — so the '
             'per-capita lead is, if anything, understated by "5%."'],
            ['India left out of the story',
             'PPP &amp; multiplier',
             '<b>The omission.</b> India was ~24% of world GDP in 1700, fell to ~3% nominal, and is back to ~8% PPP — '
-            'yet at a multiplier of just ~0.46, a stage behind China, and the largest single swing factor on the '
+            'yet at a multiplier of just ~0.44, a stage behind China, and the largest single swing factor on the '
             'board.'],
            ['GDP share equals power',
             'No single ruler',
@@ -863,10 +869,10 @@ SECTIONS = [{'k': 'masthead',
             ('The ruler must match the question.',
              'PPP for living standards, nominal for financial and geopolitical weight. Neither is "true"; the gap '
              'between them is information — and the choice of ruler is itself a move on the board.'),
-            ("The US didn't decline — its allies did.",
-             'America held its ~25% nominal share for four decades; Europe and Japan ceded the ground that went to '
-             'China. But allied decline is a double edge: it raises relative standing while eroding the coalition '
-             'that converts standing into power.'),
+            ('The US held its nominal ground; its allies lost share.',
+             'America starts and ends the 1990–2024 comparison near 25% nominal, even as its PPP share fell; the '
+             'EU-27 plus UK and Japan lost substantially more nominal ground. But allied decline is a double edge: '
+             'it raises relative standing while eroding the coalition that converts standing into power.'),
             ("China's rise is real in output, barely begun in prosperity.",
              'It is the largest economy on PPP and has lifted more people from poverty than any society in history — '
              'yet it only just crossed the world-average multiplier, and now faces the middle-income fork: glide to '
@@ -876,7 +882,7 @@ SECTIONS = [{'k': 'masthead',
              "productivity growth stops. China's nominal share will drift up toward its PPP share — unless the clock "
              'stops.'),
             ('India is the wildcard; Africa is the next omission.',
-             "With 18% of humanity and a 0.46× multiplier, India's modest per-head gains move the whole pie. And the "
+             "With 18% of humanity and a 0.44× multiplier, India's modest per-head gains move the whole pie. And the "
              '"Rest of World" — already over a third of output, Africa above all — is where the missing giant of '
              '2050 is being born.'),
             ('The frontier decides the future.',
@@ -911,7 +917,7 @@ SECTIONS = [{'k': 'masthead',
        'breaks.'},
  {'k': 'h3', 't': 'The Four Drivers — And the Fifth That Cuts Across'},
  {'k': 'p',
-  't': 'Twenty-four years is not long. Much of 2050 is already determined: the workers of 2050 are alive now, the '
+  't': 'Twenty-four years is not long. Some of 2050 is already in motion: most workers of 2050 are alive now, the '
        'capital stock turns over slowly, and institutions change at the pace of generations. So the panels began by '
        'separating what is nearly fixed from what is genuinely open, and four drivers survived as the levers that '
        'will select which future arrives.'},
@@ -926,10 +932,10 @@ SECTIONS = [{'k': 'masthead',
        'borrow, sanction, and settle — independent of who produces the most real output. A country can lead in PPP '
        'volume and still be locked out of the systems only dollars reach.'},
  {'k': 'p',
-  't': '<b>Demography — the most predictable driver.</b> The working-age wave is already cast. India and sub-Saharan '
-       'Africa carry a young, growing labour force; China, Europe, Japan, and Korea are aging and beginning to '
-       'shrink. Demography rarely decides the winner, but it sets the tailwinds and headwinds everyone else must '
-       'work against.'},
+  't': '<b>Demography — the most predictable driver.</b> The broad shape of the working-age wave is visible. India '
+       'and sub-Saharan Africa carry a young, growing labour force; China, Europe, Japan, and Korea are aging and '
+       'beginning to shrink. Demography rarely decides the winner, but it sets the tailwinds and headwinds everyone '
+       'else must work against.'},
  {'k': 'p',
   't': "<b>Institutional vitality — the Ibn Khaldun driver.</b> The least visible and, the panel's sharpest voice "
        'argued, the most decisive over decades. The middle-income trap, elite capture, fiscal indiscipline, the slow '
@@ -941,8 +947,8 @@ SECTIONS = [{'k': 'masthead',
   'title': 'Demographic destiny: working-age (15–64) population, indexed to 2024 = 100, projected to 2050',
   'sub': 'Projection · UN WPP 2024 (medium variant)',
   'caption': 'Diverging lines: sub-Saharan Africa and India climbing steeply, the United States roughly flat, China '
-             'and Europe declining, Japan falling fastest. The one driver the chart can state with near-certainty, '
-             'because its 2050 cohort is already born.'},
+             'and Europe declining, Japan falling fastest. Most 2050 working-age cohorts are already born, but '
+             'births, mortality and migration can still change the outcome.'},
  {'k': 'p',
   't': 'Cutting across all four is <b>energy and ecology</b> — not a side-constraint but a primary force. The cost '
        'of decarbonised power and the politics of critical minerals will reshape where things are made; a serious '
@@ -1006,7 +1012,8 @@ SECTIONS = [{'k': 'masthead',
              "fan spanning the five scenarios. The fans widen with time and overlap: China's upper edge "
              "(Pull-Away/Two Suns scale) and India's upper edge (Great Catch-Up) are the widest, the United States' "
              'the narrowest — a visual statement that the most uncertain economies are the populous risers, not the '
-             'incumbent.'},
+             'incumbent. The illustrative 2024 starting values are held from the previous edition, not rebased to '
+             'the new WDI snapshot.'},
  {'k': 'h3', 't': 'What Each Scenario Does to the Map'},
  {'k': 'p',
   't': 'The scenarios are not equally kind to each actor, and the same economy can be a winner in one and a casualty '
@@ -1019,7 +1026,7 @@ SECTIONS = [{'k': 'masthead',
             '↓ relative, as others rise; richer absolutely',
             '↑ leads one sphere; financial command intact',
             '↓ one pole among several',
-            '→ drifts, aging-light, holds quarter slowly'],
+            '→ drifts, aging-light, holds near 15% on PPP'],
            ['<b>China</b>',
             '→ holds scale, gap to frontier stalls',
             '↑ converges, but aging caps it',
@@ -1058,7 +1065,8 @@ SECTIONS = [{'k': 'masthead',
   'caption': 'Grouped bars: the United States, China, India, sub-Saharan Africa, EU+UK, and Rest of World, shown '
              "five times across the scenarios. The eye should catch two things — how far India's and Africa's bars "
              "swing between Pull-Away and Catch-Up, and how little the United States' bar moves regardless, the "
-             "incumbent's share being the most insured against the future."},
+             "incumbent's share being the most insured against the future. Scenario shares are illustrative, not "
+             'forecasts.'},
  {'k': 'h3', 't': 'The Monetary Order to 2050'},
  {'k': 'p',
   't': 'The fx-experts panel, asked to look past the lira to the system itself, returned a house view notable for '
@@ -1081,7 +1089,8 @@ SECTIONS = [{'k': 'masthead',
              'demand hold it near 55%), a <i>base drift</i> (toward ~48%), a <i>fragmentation</i> path (a rival bloc '
              'forms; toward ~40%), and a low-probability <i>rupture</i> (a disorderly fiscal-crisis repricing; a '
              'faster, steeper fall). The reserve premium can erode for decades and then break in months — the lines '
-             'fan slowly, but the rupture tail is drawn for a reason.'},
+             'fan slowly, but the rupture tail is drawn for a reason. The 2024 reserve-share anchor belongs to the '
+             'scenario, not a new estimate.'},
  {'k': 'p',
   't': 'The asymmetry the panel kept returning to is the one the essay flagged: the dollar is a <i>crisis hedge</i>. '
        'In a global shock, capital flees toward it, so the US nominal share tends to <i>rise</i> exactly when the '
@@ -1112,7 +1121,8 @@ SECTIONS = [{'k': 'masthead',
              'economies (United States, EU) against catch-up economies (India, sub-Saharan Africa), under the two AI '
              'vectors. Under <i>concentrate</i>, the frontier lines rise and the catch-up lines flatten — the gap '
              'widens. Under <i>diffuse</i>, the catch-up lines rise sharply and the frontier lines plateau — the gap '
-             'narrows. Same technology; opposite worlds; one chart.'},
+             'narrows. Same technology; opposite worlds; one chart. The starting values are held from the original '
+             'scenario model.'},
  {'k': 'p',
   't': 'Which vector wins is not purely technological. It is set by whether the gains are captured or shared — by '
        'competition policy, by who owns the compute and the models, by whether cheap power reaches the places that '
@@ -1216,31 +1226,31 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'section', 'num': 'Appendix A', 'title': 'Data &amp; Methodology'},
  {'k': 'lede', 't': '<i>Three source lanes, kept deliberately un-stitched.</i>'},
  {'k': 'p',
-  't': 'This report uses several source lanes and keeps them separate by design. The long-run historical view is '
-       'Maddison-style; the modern 1990–2024 view is World Bank WDI variables (as carried through the QoG standard '
-       'country-year file); the present-day marker is the IMF WEO April 2026 vintage. They are related, but they are '
+  't': 'This report uses several source lanes and keeps them separate by design. The long-run view is '
+       'Maddison-style; the modern view uses the World Bank’s November 2026 WDI vintage and ends in 2024 for matched '
+       'comparisons; the present-day marker is the IMF’s October 2026 WEO projection. They are related, but they are '
        'not one seamless instrument.'},
  {'k': 'p',
-  't': 'The core calculations are simple. GDP share is entity GDP divided by world-country-sum GDP under the chosen '
-       'ruler. Population share is entity population divided by world-country-sum population. The multiplier is GDP '
-       'share divided by population share — 1.0 means world-average output per person; 4.0 means roughly four times '
-       'the world average.'},
+  't': 'The core calculations are simple. GDP share is entity GDP divided by the official WDI world aggregate under '
+       'the chosen ruler. Population share is entity population divided by official WDI world population. The '
+       'multiplier is GDP share divided by population share — 1.0 means world-average output per person; 4.0 means '
+       'roughly four times the world average.'},
  {'k': 'table',
   'headers': ['Lane', 'Used for', 'Main caveat'],
-  'rows': [['Maddison Project Database (Bolt &amp; van Zanden, 2023 update)',
-            '1500–2008 benchmark shares and long-run multipliers; folds in Bassino &amp; van der Eng and Ma &amp; de '
-            'Jong East-Asia studies.',
-            'Historical borders, PPP benchmarks, sparse data, reconstruction uncertainty. The workbook effectively '
-            'ends ~2008.'],
-           ['World Bank WDI / QoG modern country-year file',
-            '1990–2024 nominal shares, PPP shares, population shares, and multipliers.',
-            'Country-sum denominators and variable definitions can differ from official IMF/global aggregates by a '
-            'few tenths of a point.'],
-           ['IMF WEO April 2026 marker',
+  'rows': [['Maddison-style reconstructions; Maddison Project Database 2023 for scholarly context',
+            'Long-run benchmarks and multipliers; the database release extends to 2022.',
+            'Historical borders and PPP benchmarks vary. The essay’s historical anchors are preserved estimates; '
+            '2024 bridge points are separate WDI observations, not Maddison figures.'],
+           ['World Bank WDI, 11 November 2026',
+            'Modern nominal, constant-2021 PPP and population shares and multipliers through 2024; official WLD and '
+            'fixed EUU aggregates.',
+            'The 2025 WDI observations are not a new analytical endpoint. More country observations are missing in '
+            '2025 than in the matched 2024 snapshot.'],
+           ['IMF WEO October 2026 marker',
             'Current projection marker for nominal GDP, PPP GDP, PPP shares, and macro aggregates.',
             'A projection vintage; not spliced backward into historical series.'],
            ['UN World Population Prospects 2024',
-            'World population and projections to 2050/2100, anchoring the multiplier denominator.',
+            'World population and projections to 2050/2100 for the demographic lane.',
             'Medium-variant demographic projection; not an economic forecast.'],
            ['Bairoch-style manufacturing series',
             'Industrial-power context during the Great Divergence.',
@@ -1252,11 +1262,11 @@ SECTIONS = [{'k': 'masthead',
        'scientific while being less honest. The deeper into the past a chart reaches, the more its decimal point is '
        'a costume.'},
  {'k': 'p',
-  't': '<b>On the three PPP totals.</b> World PPP GDP appears in three forms in this report, deliberately '
-       'distinguished: <b>$222.8 trillion</b> (IMF April 2026, 2026 projection, current international dollars — the '
-       'present-day marker); <b>~$195 trillion</b> (2024, current international dollars — the modern snapshot); and '
-       '<b>~$170 trillion</b> (2024, WDI constant 2021 international dollars — the internal real-output arithmetic). '
-       'They are not interchangeable, and the figures are not averaged across lanes.'},
+  't': '<b>On the three PPP totals.</b> World PPP GDP appears in three forms: <b>224.3 trillion</b> current '
+       'international dollars (IMF October 2026, 2026 projection); <b>199.81 trillion</b> current international '
+       'dollars (WDI 2024, modern scale); and <b>174.16 trillion</b> constant-2021 international dollars (WDI 2024, '
+       'real-output share arithmetic). A change of units is not a change in output. The coda keeps the original '
+       'illustrative anchors; it is not rebased to this edition’s WDI estimates.'},
  {'k': 'p',
   't': '<b>Uncertainty discipline.</b> Pre-1900 numbers are reconstructed estimates with wide error bars. Modern '
        'numbers are more precise but still depend on ruler, denominator, source vintage, and grouping. PPP itself '
@@ -1265,40 +1275,40 @@ SECTIONS = [{'k': 'masthead',
  {'k': 'section', 'num': 'Appendix B', 'title': 'The Reference Tables'},
  {'k': 'lede', 't': '<i>The numbers under the charts, gathered in one place so the figures can be reproduced.</i>'},
  {'k': 'p',
-  't': '<b>B1 — World GDP, two rulers and two multipliers, 2024 (WDI country-sum).</b> Shares against a world total '
-       'of roughly $110T nominal / ~$170T PPP (constant 2021 int\\$, ≈$195T current); they differ by a few tenths '
-       'from aggregations built on official world totals. EU-27 + UK is a constructed sum. The decimals are '
-       'calculation artifacts — read the ruler, the order of magnitude, and the gap.'},
+  't': '<b>B1 — World GDP, two rulers and two multipliers, 2024.</b> The official WDI world bases are $111.67 '
+       'trillion nominal, 174.16 trillion constant-2021 international dollars at PPP, and 8.14 billion people. EU-27 '
+       'uses the published WDI EUU aggregate; EU-27 + UK is a constructed sum. Read the ruler, the order of '
+       'magnitude, and the gap.'},
  {'k': 'table',
   'headers': ['Entity', 'Nominal %', 'PPP %', 'Population %', 'Nominal ×', 'PPP ×'],
-  'rows': [['United States', '26.34', '15.07', '4.23', '6.23', '3.56'],
-           ['China', '17.17', '19.72', '17.51', '0.98', '1.13'],
-           ['EU-27', '17.88', '14.36', '5.59', '3.20', '2.57'],
-           ['EU-27 + UK', '21.25', '16.49', '6.45', '3.29', '2.56'],
-           ['United Kingdom', '3.38', '2.14', '0.86', '3.93', '2.48'],
-           ['India', '3.58', '8.36', '18.03', '0.20', '0.46'],
-           ['Japan', '3.69', '3.35', '1.54', '2.40', '2.18'],
-           ['Russia', '1.96', '3.57', '1.78', '1.10', '2.00']]},
+  'rows': [['United States', '26.24', '14.78', '4.18', '6.28', '3.54'],
+           ['China', '16.77', '19.29', '17.31', '0.97', '1.11'],
+           ['EU-27', '17.46', '14.05', '5.53', '3.16', '2.54'],
+           ['EU-27 + UK', '20.77', '16.17', '6.38', '3.26', '2.53'],
+           ['United Kingdom', '3.31', '2.12', '0.85', '3.89', '2.50'],
+           ['India', '3.37', '7.84', '17.82', '0.19', '0.44'],
+           ['Japan', '3.75', '3.38', '1.52', '2.46', '2.22'],
+           ['Russia', '1.96', '3.52', '1.76', '1.11', '1.99']]},
  {'k': 'p',
-  't': '<b>B2 — The IMF April 2026 current marker.</b> Kept on its own page and deliberately not stitched into the '
-       'long-run series (different vintage, different benchmark system). World totals: nominal <b>$126.3T</b>; PPP '
-       '<b>$222.8T</b>, both in current dollars / current international dollars. Nominal shares computed against the '
-       '$126.3T world total; EU + UK is a constructed sum.'},
+  't': '<b>B2 — The IMF October 2026 current marker.</b> Kept on its own page and deliberately not stitched into the '
+       'long-run series (different vintage, different benchmark system). World totals: nominal <b>$128.0T</b>; PPP '
+       '<b>224.3 trillion current international dollars</b>. Nominal shares computed against the unrounded IMF world '
+       'nominal total; EU + UK is a constructed sum.'},
  {'k': 'table',
   'headers': ['Entity', 'IMF PPP share %', 'Nominal GDP ($tn)', 'Nominal share %'],
-  'rows': [['United States', '14.54', '32.38', '25.64'],
-           ['China', '19.89', '20.85', '16.51'],
-           ['India', '8.49', '4.15', '3.29'],
-           ['European Union', '13.77', '23.03', '18.23'],
-           ['EU + UK', '15.89', '27.30', '21.62'],
-           ['United Kingdom', '2.12', '4.26', '3.37'],
-           ['Japan', '3.26', '4.38', '3.47'],
-           ['Russia', '3.38', '2.66', '2.11']]},
+  'rows': [['United States', '14.56', '32.64', '25.50'],
+           ['China', '19.87', '21.55', '16.83'],
+           ['India', '8.56', '4.06', '3.17'],
+           ['European Union', '13.79', '22.81', '17.82'],
+           ['EU + UK', '15.92', '27.07', '21.15'],
+           ['United Kingdom', '2.13', '4.27', '3.33'],
+           ['Japan', '3.27', '4.34', '3.39'],
+           ['Russia', '3.36', '2.86', '2.24']]},
  {'k': 'p',
-  't': '<i>How to use the marker: the IMF row is a current projection snapshot — world prices, current exchange '
-       "rates, current international-dollar PPP. The WDI/QoG country-sum table (B1) carries the report's internal "
-       '2024 share and multiplier arithmetic. Maddison-style data carries the centuries. The lanes touch, but they '
-       'are not the same road.</i>'},
+  't': '<i>How to use the marker: the IMF row is a projection at current exchange rates and current '
+       'international-dollar PPP. Table B1 carries the edition’s matched 2024 WDI arithmetic. Maddison-style '
+       'estimates carry the centuries, separately from the flagged WDI bridge. The lanes touch, but they are not the '
+       'same road.</i>'},
  {'k': 'p', 't': '<b>B3 — The centuries, in one table (Maddison-style, 1990 international dollars).</b>'},
  {'k': 'table',
   'headers': ['Year', 'Population', 'World PPP output', 'Output per person', 'Reading'],
@@ -1336,8 +1346,9 @@ SECTIONS = [{'k': 'masthead',
             'Globalisation raises scale; China and India re-enter modern production.'],
            ['2008', '~6.71bn', '$50.97T', '~$7,600', 'End of the Maddison long-run GDP lane used here.']]},
  {'k': 'p',
-  't': '<i>Modern totals (2024: ~$110T nominal current US\\$; ~$195T PPP current int\\$; ~$170T PPP constant-2021 '
-       'int\\$) use different statistical lanes and are not spliced onto this scale.</i>'},
+  't': '<i>Modern WDI totals for 2024 ($111.67T nominal, 199.81 trillion current international dollars at PPP, '
+       '174.16 trillion constant-2021 international dollars at PPP) use different statistical lanes and are not '
+       'spliced onto this scale.</i>'},
  {'k': 'section', 'num': 'Appendix C', 'title': 'Bibliography &amp; Data-Source Urls'},
  {'k': 'lede',
   't': '<i>Sources used for definitions, data lanes, and the inspiration reference. The data essay avoids full '
@@ -1360,26 +1371,26 @@ SECTIONS = [{'k': 'masthead',
             'Definition of PPP GDP in constant 2021 international dollars.'],
            ['WDI nominal GDP',
             'data.worldbank.org/indicator/NY.GDP.MKTP.CD',
-            'Official WDI world current-dollar GDP series through 2024 ($111.3T, 2024).'],
+            'November 2026 WDI vintage; $111.67T official nominal world aggregate (2024).'],
            ['WDI population metadata',
             'databank.worldbank.org — series SP.POP.TOTL',
             'Population denominator: de facto midyear estimates.'],
            ['Maddison Project Database 2023',
             'rug.nl/ggdc/historicaldevelopment/maddison',
             'Long-run comparative economic history and benchmark context.'],
-           ['IMF WEO April 2026',
-            'imf.org/en/publications/weo/issues/2026/04/14',
-            'Current macro/projection marker ("Global Economy in the Shadow of War").'],
+           ['IMF WEO October 2026',
+            'data.imf.org/Datasets/WEO',
+            'The October 2026 projection vintage, separate from the analytical series.'],
            ['IMF DataMapper — PPPSH, NGDPD, PPPGDP, LP',
             'imf.org/external/datamapper (@WEO)',
-            'Current PPP-share, nominal GDP, PPP GDP, and population markers; world nominal $126.3T, world PPP '
-            '$222.8T (2026).'],
+            'Current PPP-share, nominal GDP, PPP GDP, and population markers; world nominal $128.0T, world PPP 224.3 '
+            'trillion current international dollars (2026).'],
            ['UN World Population Prospects 2024',
             'population.un.org/wpp',
             'World population estimates and projections to 2100 (2024, 2050, peak, 2100).'],
            ['QoG Standard dataset',
             'gu.se/en/quality-government/qog-data',
-            'Convenient modern country-year file carrying WDI variables.'],
+            'Earlier-edition carrier of WDI variables, not the ninth edition’s denominator.'],
            ['Bairoch (manufacturing)',
             '"International Industrialization Levels from 1750 to 1980"',
             'Manufacturing-output shares during the Great Divergence.']]},
@@ -1392,54 +1403,63 @@ SECTIONS = [{'k': 'masthead',
   't': '<i>A short account of the instrument, because the essay spends so long insisting the instrument '
        'matters.</i>'},
  {'k': 'p',
-  't': '<b>Edition.</b> Eighth edition, June 2026 — the first <i>living</i> edition, built on the seventh-edition '
-       'fusion. The seventh edition built on the sixth Claude data-essay edition as its argumentative spine and '
-       'ingested the reporting apparatus (denominator section, the full PPP limitations chapter, the source-lane '
-       'methodology, the bibliography, and the provenance trail) from the parallel GPT-5.5 Pro publication edition. '
-       "It is not a symmetric merge: the spine, prose, and original analysis are the sixth edition's; the audit "
-       "layer is imported where it strengthens defensibility, and the GPT draft's scaffolding bloat and redundant "
-       'tables were deliberately not carried over. This build additionally adds an up-front global-totals panel '
-       '("The World This Essay Divides") and an extended speculative coda — <i>The Long View: Scenarios and '
-       'Implications to 2050</i> — developed through three designed-disagreement panels, lifting the figure count '
-       'from 16 to 22.'},
+  't': '<b>Edition.</b> Ninth edition, v9.0 · November 2026. The eighth edition (June 2026) was the first '
+       '<i>living</i> edition, built on the seventh-edition fusion. The seventh edition built on the sixth Claude '
+       'data-essay edition as its argumentative spine and ingested the reporting apparatus (denominator section, the '
+       'full PPP limitations chapter, the source-lane methodology, the bibliography, and the provenance trail) from '
+       'the parallel GPT-5.5 Pro publication edition. It is not a symmetric merge: the spine, prose, and original '
+       "analysis are the sixth edition's; the audit layer is imported where it strengthens defensibility, and the "
+       "GPT draft's scaffolding bloat and redundant tables were deliberately not carried over. The seventh-edition "
+       'fusion added an up-front global-totals panel ("The World This Essay Divides") and an extended speculative '
+       'coda — <i>The Long View: Scenarios and Implications to 2050</i> — developed through three '
+       'designed-disagreement panels, lifting the figure count from 16 to 22.'},
  {'k': 'p',
   't': "<b>What the seventh-edition fusion corrected.</b> The sixth edition's world-PPP figure (~$205T) was an "
        'error. Verified directly against IMF WEO April 2026, world PPP GDP for the 2026 projection is <b>$222.8 '
        'trillion</b> in current international dollars (the US is the PPP numeraire, so its PPP GDP equals its '
        "nominal $32.38T; at the IMF's 14.5% US PPP share, the world total is $222.8T). The three PPP lanes — 2026 "
-       'current ($222.8T), 2024 current (~$195T), 2024 constant-2021 (~$170T) — are now explicitly distinguished and '
+       'current ($222.8T), 2024 current (~$195T), 2024 constant-2021 (~$170T) — were explicitly distinguished and '
        'never spliced. World nominal ($126.3T), World Bank 2024 nominal ($111.3T), and the IMF country figures all '
        'check out against source.'},
  {'k': 'p',
-  't': '<b>What the eighth edition added.</b> This edition is the first to live in a public, version-controlled '
+  't': '<b>What the eighth edition added.</b> It was the first edition to live in a public, version-controlled '
        'repository rather than being rebuilt by hand from chat to chat. Three things were formalised. A '
        'machine-readable consistency suite (fifty-two checks across the identity arithmetic, the source-lane '
        'separations, and every cross-figure relationship) now runs against the data file before any build. A '
        'standing review body — nine experts and fifteen on-call advisors — replaces the ad-hoc panels of earlier '
        'editions. And a four-pass finalisation (logic and mathematics; figures between and within; a literary pass; '
-       'an editorial pass) was run against the whole document. That finalisation corrected four figures in the '
-       'speculative coda: the cone of outcomes was redrawn so that its 2050 fan is exactly the envelope of the five '
-       'scenario bars; each scenario\'s shares were made to sum to one hundred percent with a residual "rest of '
-       'world"; Japan\'s price-adjusted line was trimmed so it honours the prose claim that it never crosses about '
-       'eight percent; and one deep-history population figure was aligned to its own table. No analytical prose '
-       'changed, because the coda speaks in directions, not point forecasts — which is the property that lets the '
-       'numbers refresh without the argument moving.'},
+       'an editorial pass) was run against the whole document. That finalisation made several changes: the cone of '
+       "outcomes was redrawn so that its 2050 fan is exactly the envelope of the five scenario bars; each scenario's "
+       'shares were made to sum to one hundred percent with a residual "rest of world"; Japan\'s price-adjusted line '
+       'was trimmed so it honours the prose claim that it never crosses about eight percent; and one deep-history '
+       'population figure was aligned to its own table. In that pass no analytical prose changed, because the coda '
+       'speaks in directions, not point forecasts — which is the property that lets the numbers refresh without the '
+       'argument moving.'},
+ {'k': 'p',
+  't': '<b>What the ninth edition revises.</b> This edition replaces the modern country-sum lane with official World '
+       'Bank WDI aggregates from 11 November 2026, keeps 2024 as the common endpoint, and updates the independent '
+       'projection marker to the IMF’s October 2026 WEO. The US nominal change goes from a small negative in the '
+       'previous edition to a small positive on the revised basis: the long-run description remains a plateau near a '
+       'quarter, not evidence of a reversal in economic direction. Japan’s curve now follows the named constant-2021 '
+       'PPP source rather than a ceiling chosen to match the prose. The contrasting current-PPP result is shown in '
+       'the text, not spliced into the curve. Historical reconstructions and the illustrative coda retain their '
+       'prior anchors.'},
  {'k': 'p',
   't': '<b>Direction &amp; authorship.</b> Directed by Hulki Okan Tabak; written by Claude 4.8 and Hulki Okan '
        'Tabak.'},
  {'k': 'p',
   't': '<b>Models.</b> The sixth-edition spine was composed with Claude (Anthropic); the imported apparatus '
-       'originated with GPT-5.5 Pro. This fused edition was assembled and reconciled on Claude Opus 4.8, which '
-       'verified the IMF figures against source and ran the panels below.'},
+       'originated with GPT-5.5 Pro. The seventh-edition fusion was assembled and reconciled on Claude Opus 4.8, '
+       'which verified the IMF figures against source and ran the panels below.'},
  {'k': 'p',
   't': "<b>Inspiration.</b> A public conversation on the Hoover Institution's <i>Uncommon Knowledge</i> — guest "
        'Stephen Kotkin, host Peter Robinson — at the link the director supplied. This essay is an independent '
        'analysis built from that stimulus; it is not a transcript, an endorsement, or a Hoover publication, and it '
        'attributes no specific figure to the conversation.'},
  {'k': 'p',
-  't': '<b>Panel method.</b> Each panel ran as designed disagreement, not theatre, and the chair does not vote. For '
-       'the essay core: a deep-thinkers roundtable (logical integrity, hidden assumptions) and an editorial-pass '
-       'under the fifteen criteria (consistency, logic, typography, front/back matter, '
+  't': '<b>Panel method (edition history).</b> Each panel ran as designed disagreement, not theatre, and the chair '
+       'does not vote. For the essay core: a deep-thinkers roundtable (logical integrity, hidden assumptions) and an '
+       'editorial-pass under the fifteen criteria (consistency, logic, typography, front/back matter, '
        'no-decimal-exceeds-its-source). For the speculative coda, <i>The Long View</i>: three panels at five rounds '
        'each — <b>deep-thinkers</b> (the structural and civilizational analysis, with Ibn Khaldun, Sun Tzu, Rachel '
        'Carson, and Hannah Arendt called in), <b>fx-experts</b> (the monetary-order trajectory, its Turkish-lira '
@@ -1452,8 +1472,8 @@ SECTIONS = [{'k': 'masthead',
   't': '<b>Build.</b> One source of truth. The same numbers and prose render three ways — an interactive Chart.js '
        'page, a typeset PDF, and a screen-reader edition — with every figure drawn from the data file, never '
        'hand-placed. Change a number once and all editions follow. From the eighth edition onward this pipeline '
-       'lives in a public repository and rebuilds itself when the source data updates; the mechanism is described in '
-       'Appendix F.'},
+       'lives in a public repository and rebuilds when revised source data are accepted; the mechanism is described '
+       'in Appendix F.'},
  {'k': 'p',
   't': '<b>Typography.</b> Fraunces for display and italics, IBM Plex Sans for text, IBM Plex Mono for labels. '
        'Oxblood (#993C1D) on warm paper.'},
@@ -1468,38 +1488,38 @@ SECTIONS = [{'k': 'masthead',
             "A 2026 Stephen Kotkin conversation on Hoover's <i>Uncommon Knowledge</i> (host Peter Robinson). The "
             'brief: test its memorable GDP-share claims against the data, ruler by ruler, rather than repeat or '
             'debunk them wholesale.'],
-           ["This edition's brief",
+           ['Seventh-edition fusion brief',
             'Fuse the two parallel "final" editions into one authoritative document: keep the Claude spine, ingest '
             'the GPT reporting apparatus, correct the IMF world-PPP figure against source, maintain source-lane '
             'discipline, run editorial and logical panels. Then extend: surface the global totals up front, and add '
             'a comprehensive speculative coda (<i>The Long View</i>) developed via three panels at five rounds each, '
             'with six new figures.'],
-           ['Source verification',
+           ['Seventh-edition source verification',
             'World nominal, world PPP, and seven major-economy nominal/PPP figures re-checked against IMF WEO April '
             '2026 and World Bank WDI 2024. One material correction made (world PPP: $205T → $222.8T).'],
-           ['Panels run',
+           ['Earlier-edition panels',
             'Essay core: deep-thinkers (logical integrity) · editorial-pass (15 criteria) · author ratification. '
             'Speculative coda: deep-thinkers · fx-experts · wisepersons, five rounds each. Designed disagreement '
             'throughout; the chair synthesises but does not vote.'],
            ['Figures',
             '22 chart placements plus three reference tables (B1–B3), each rendered from the single data file in two '
             'forms — interactive (Chart.js) and print (PDF). Figures 17–22 belong to the speculative coda.'],
-           ['Source lanes',
-            'Maddison (deep history) · World Bank WDI / QoG country-sum (modern era) · IMF WEO April 2026 '
-            '(present-day marker) · UN WPP 2024 (population) · Bairoch (manufacturing). Kept separate, never '
-            'spliced.'],
+           ['Ninth-edition source lanes',
+            'Historical reconstructions · World Bank WDI November 2026 (matched 2024 modern endpoint) · IMF WEO '
+            'October 2026 (2026 projection) · UN WPP 2024 (demography) · Bairoch (manufacturing). Kept separate, '
+            'never spliced.'],
            ['Discipline rule',
             'No chart is decoration; each must answer a question, expose a ruler change, or prevent a false '
             'inference. No decimal pretends to be more exact than its source permits.'],
            ['Edition lineage',
             'Editions one through seven were static documents, rebuilt by hand across separate chats. The eighth is '
             'the <b>first living edition</b>: the same single source of truth now lives in a public, '
-            'version-controlled repository that rebuilds itself when the source data updates.'],
+            'version-controlled repository that rebuilds when revised source data are accepted.'],
            ['Eighth-edition brief',
             'Migrate the project to a code-first living architecture; formalise the review body; run a four-pass '
             'finalisation (logic and mathematics, figures, literary, editorial); ship the first living edition and '
             'the repository behind it.'],
-           ['Consistency suite',
+           ['Eighth-edition consistency suite',
             'Fifty-two automated checks across the identity arithmetic, the three PPP-lane separations, and every '
             'cross-figure relationship — run against the data file before each build. This cycle: ten catches found '
             'and cleared (among them a cone-versus-bars mismatch, scenario shares that did not sum to one hundred '
@@ -1515,10 +1535,10 @@ SECTIONS = [{'k': 'masthead',
             'one prose manuscript, three rendered editions (interactive, print, screen-reader). The rendered '
             'editions are never hand-edited.'],
            ['Living cadence',
-            'The data file updates on each new IMF / World Bank / UN release, or annually; the checks re-run and all '
-            'three editions rebuild from the corrected source. A change of <i>direction</i>, not just decimals, '
-            'triggers a new analytical edition through the review body. See Appendix F.'],
-           ['Build size',
+            'A new IMF / World Bank / UN release may prompt an update; accepted changes are checked before the '
+            'editions rebuild. A change of <i>direction</i>, not just decimals, triggers a new analytical edition '
+            'through the review body. See Appendix F.'],
+           ['Eighth-edition build size',
             'About 4,000 lines of Python across the pipeline; manuscript ~17,200 words; 22 figures plus three '
             "reference tables; this edition's print PDF runs 62 pages."],
            ['Cross-model effort',
@@ -1557,13 +1577,12 @@ SECTIONS = [{'k': 'masthead',
   't': 'The update is deliberately narrow, and that narrowness is the whole trick. The argument of this essay is not '
        'a forecast. It is a method — separate the rulers, divide out population, watch productivity — and a set of '
        '<i>directions</i>: who is rising, who is plateauing, which gap is closing. Methods and directions do not '
-       'expire when a denominator is revised from $205 trillion to $222.8 trillion; only the decimals do. So the '
-       "living mechanism touches only the data file. When the IMF's October <i>World Economic Outlook</i> lands, or "
-       'the World Bank refreshes its indicators, or the UN issues a new population revision, the numbers are updated '
-       'in one place, the consistency suite re-runs its fifty-two checks, and all three editions rebuild from the '
-       'corrected source. The prose is not rewritten. If a number moves far enough that a <i>direction</i> changes — '
-       'if a plateau becomes a decline, or a laggard begins to converge — that is no longer a data refresh but a new '
-       'analytical edition, and it goes back through the review body before it ships.'},
+       'expire when a denominator is revised from $205 trillion to $222.8 trillion; only the decimals do. Routine '
+       'changes use the data file, the consistency suite, and the renderers. This ninth edition required a separate '
+       'review: the source lane itself changed, so the figures, denominator notes, and affected prose had to agree. '
+       'If a number moves far enough that a <i>direction</i> changes — if a plateau becomes a decline, or a laggard '
+       'begins to converge — that is no longer a data refresh but a new analytical edition, and it goes back through '
+       'the review body before it ships.'},
  {'k': 'p',
   't': '<b>The architecture is dual.</b> Two instances of the assistant do different jobs, and keeping them separate '
        'is what keeps the document disciplined. A <i>chat advisor</i> plans, reads the figures as a critic would, '

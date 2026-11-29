@@ -1,5 +1,17 @@
 # LOG — catches & standing rules
 
+## 29 November 2026 · Ninth edition
+
+The rebuild uses a dated IMF/WDI snapshot and the official world denominators disclosed
+in the manuscript. A focused **simulated** review compared the U.S. change across
+denominators, the Japan PPP definitions, historical coverage and coda continuity. The
+directional correction in the U.S. nominal delta is published as a small change in
+measurement, not a new forecast or a rejection of the broad long-run reading. The
+2025 World Bank figures are reported separately pending broader coverage. Prior June
+edition artifacts remain reachable by a dated archive. See the reader-facing changelog
+and the source-record folder for the full release trail.
+
+
 *Every error caught on this project, what it was, how severe, how it was resolved, and the
 standing rule it produced. A catch that implies a rule is escalated into a `data.py` consistency
 check or an orchestrator invariant — a learning that lives only in prose has not yet shaped

@@ -1,110 +1,50 @@
-# source-research.md — the verified numbers
+# Numerical source audit · November 29, 2026
 
-*The decided memory of the project's data. Recorded so no future session re-derives or
-hallucinates a figure. When refreshing the data, copy from here (and from the cited source),
-never from memory. `[V]` = verified against source; `[E]` = benchmark estimate, wide bands.*
+The project snapshot is in [data/snapshots/2026-11-29/modern.json](../data/snapshots/2026-11-29/modern.json). It keeps only the plotted entities, published aggregates, coverage counts, and a short ranking extract, not full provider workbooks. Upstream responses are mutable; the snapshot records their SHA‑256 hashes. The earlier source-vintage record remains in Git history.
 
-Last verified: **2026-06-01** against **IMF WEO April 2026** ("Global Economy in the Shadow of
-War") and **World Bank WDI 2024**. Update the date and the changed rows on each refresh; keep
-historical entries unless a source outright contradicts them.
+## Measurement choices
 
----
+- **Modern WDI series:** use release metadata **2026-11-11**, the provider's official World aggregate (`WLD`) as each measure's denominator and published EU-27 aggregate (`EUU`) as a numerator. Same indicator, year, and release for each ratio; never a sum over the changing set of published countries. World Bank aggregate coverage and estimation rules still apply; these are not a balanced-country panel. For constructing the West bloc, add US + current EU‑27 + UK + Japan; for the other bloc, add China + India. Do not treat EU‑27 as an individual economy in rankings.
+- **Two PPP units in WDI:** analytical PPP shares and multiplier use constant 2021 international dollars (`NY.GDP.MKTP.PP.KD`); Fig. 16 takes current international dollars (`NY.GDP.MKTP.PP.CD`). Do not splice or compare these totals as a growth series. Share/population ratios are computed before presentation rounding.
+- **2024 historical endpoint, 2025 current WDI comparison:** November WDI lists 200 nominal economy observations in 2024 versus 186 in 2025; each PPP series has 195 versus 185. The official WLD estimates are separate quantities from available country-row totals. The separate 2025 milestone is not appended as a new endpoint, and lower reporting coverage is not read as falling output.
+- **Historical evidence:** Figs. 1, 2 and 8 end at the historical 2000 benchmark; previous 2024 bridges are not Maddison observations and geography differs (notably Western Europe is not EU‑27 and Russia/USSR is not today's Russia). Keep Bairoch manufacturing estimates, pre-1960 US benchmark estimates, and Maddison-style historical reconstructions clearly separate.
+- **Scenario coda:** original illustrative starting points and scenario parameters remain fixed; the November WDI series does not rebase the scenario exercise. UN WPP 2024 medium projection is a separate population lane from the WDI table; the historical and projection lanes are not a single-source series.
 
-## World totals
+## Release inputs and direction-sensitive claims
 
-| Quantity | Value | Source | Tag |
-|---|---|---|---|
-| World population, 2026 | ~8.2 billion | UN WPP 2024 | [V] |
-| World GDP, nominal, 2026 | **$126.3T** (current US$) | IMF WEO Apr 2026 | [V] |
-| World GDP, PPP, 2026 | **$222.8T** (current int$) | IMF WEO Apr 2026 | [V] |
-| World GDP, nominal, 2024 | $111.3T (current US$) | World Bank WDI | [V] |
-| Nominal↔PPP world gap, 2026 | ~$96T | derived (222.8 − 126.3) | [V] |
+| Level | WDI 2024 | WDI 2025 (separate) |
+|---|---:|---:|
+| World GDP, current US$ trillion | 111.67 | 118.35 |
+| World GDP, current international-dollar trillion | 199.81 | 211.17 |
+| World GDP, constant-2021 international-dollar trillion | 174.16 | 180.03 |
+| World population, billions | 8.14 | 8.22 |
 
-**The IMF $222.8T verification (the seventh-edition correction).** The US is the PPP numeraire,
-so its PPP GDP equals its nominal GDP, $32.38T. At the IMF's stated US PPP share of 14.5%, the
-world PPP total is 32.38 / 0.145 = **$222.8T**. This corrected the sixth edition's erroneous
-~$205T. Recorded so the arithmetic can be re-checked, not re-guessed.
+- **US nominal share:** 25.94% to 26.24% across 1990–2024, **+0.30 percentage points**, not the former −1.1pp. Constant-2021 PPP share fell 18.54% to 14.78%, **−3.77pp** calculated before rounding. The nominal trough in this window was 20.97% in 2011. The earlier 1945 peak is an illustration, not WDI.
+- **Japan:** 18.19% national GDP share on market rates in 1994. Full annual 1990–2024 WDI sweep gives a constant-2021 PPP peak of **7.66% (1991)**, versus **8.60% (1991)** on the distinct current-PPP series. The chart shows the constant-2021 series untrimmed; these are not upper bounds on every period and every method.
+- **Blocs, 1990 to 2024:** West nominal 73.15% to 50.76%, PPP 52.75% to 34.33%; China + India nominal 2.97% to 20.14%, PPP 6.26% to 27.13%. Russia's nominal share fell 0.29pp using the provider's Russia series (not the USSR); these time-bound endpoints should not be extrapolated.
+- **India nominal rank:** the November WDI 2025 column has India **sixth of 186 reporting economies**, GDP US$3.956T; the October WEO 2025 column has it **sixth of 195**, US$3.909T. The WEO projects sixth of 191 for its 2026 column and fourth of 189 for 2027, not observed rank. The top five for both 2025 tables are US, China, Germany, Japan and UK. The IMF's [October report, Table 1 footnote 4](https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf) identifies India's 2025 as fiscal 2025/26, beginning in April 2025. Ranking compares provider-labeled annual values; it is not a synchronized-calendar-quarter ranking. WDI's methodology and reporting year labels are not assumed identical to WEO's.
+- **October WEO marker:** 2026 world projected GDP US$128.0T nominal and 224.3T current international dollars at PPP; official IMF aggregates (raw in US$/international $ billion: 128003.776 and 224261.881). Nominal shares divide by the IMF world nominal aggregate, PPP shares use WEO PPPSH; EU + UK is an explicit sum and not an IMF aggregate. 2026 is projected, not a finished annual result. Marker country values in Appendix B2 are presentation-rounded from the snapshot.
 
-## The three PPP lanes (NEVER spliced — orchestrator invariant 2)
+## Reproduction
 
-| Lane | Value | Meaning |
-|---|---|---|
-| 2026 current int$ | **$222.8T** | present-day marker (IMF WEO Apr 2026) |
-| 2024 current int$ | **~$195T** | 2024 in current international dollars |
-| 2024 constant-2021 int$ | **~$170T** | the internal arithmetic lane (WDI constant-2021) |
+On a local machine save the source files at the named paths, then run:
 
-## 2024 country shares — WDI country-sum (the B1 anchors)
+```sh
+python build/snapshot_modern.py RAW_DIRECTORY /tmp/modern.json
+cmp /tmp/modern.json data/snapshots/2026-11-29/modern.json
+cd build && python check_consistency.py
+```
 
-| Entity | Nominal share % | PPP share % | Population share % |
-|---|---|---|---|
-| United States | 26.34 | 15.07 | 4.23 |
-| China | 17.17 | 19.72 | 17.51 |
-| EU (27) | 17.88 | 14.36 | 5.59 |
-| India | 3.58 | 8.36 | 18.03 |
-| Japan | 3.69 | 3.35 | 1.54 |
-| United Kingdom | 3.38 | 2.14 | 0.86 |
-| Russia | 1.96 | 3.57 | 1.78 |
-
-All `[V]` against WDI 2024. These drive Figs 07, 09, 10, 11, 12, 14 and tables B1–B3.
-
-## 2024 prosperity multipliers (share ÷ population share)
-
-| Entity | Nominal mult | PPP mult |
-|---|---|---|
-| United States | 6.23 | 3.56 |
-| EU (27) | 3.20 | 2.57 |
-| United Kingdom | 3.93 | 2.48 |
-| Japan | 2.40 | 2.18 |
-| Russia | 1.10 | 2.00 |
-| China | 0.98 | 1.13 |
-| India | 0.20 | 0.46 |
-
-Derived from the shares and population above; the consistency suite checks
-`multiplier ≈ share / population` to ±0.03.
-
-## Japan, the warning label (Fig 13)
-
-- 1994 nominal peak: **~18.2%** [V]
-- 2024 PPP share: **3.35%** [V] (= SHARE24_PPP)
-- PPP share **never exceeded ~8%** [V] — so `JP_PPP[1990]` is set to **7.9** (trimmed from a
-  prior 8.x so the rendered line honours the prose; max in the series is 8.0).
-
-## Deep history & manufacturing (slow / fixed lanes)
-
-- Long-run PPP shares (Figs 01/02/08): **Maddison Project Database 2023**. Benchmark years
-  1500–2024; reconstructions with wide error bars `[E]`. Suite checks each year's shares sum to
-  100% (±0.15).
-- Manufacturing-output shares (Fig 03): **Bairoch**, 1750–1900. **Fixed historical — do not
-  update.**
-
-## Scenario coda (Figs 17–22) — ILLUSTRATIVE, NOT A DATA FEED
-
-Author/panel-set scenario values; not sourced from any release and not refreshed by a new WEO.
-Recorded so the consistency relationships are preserved on any future analytical edition:
-
-- All five 2050 scenario paths share a common 2024 origin (the suite checks "all paths start
-  at 58%" for the aggregate, and each country's cone begins at its 2024 value).
-- **Cone (Fig 18) = envelope of the five scenario bars (Fig 19)** per country: the 2050 fan is
-  exactly `(min, mean, max)` of that country's bars.
-  - US: bars → fan `(13.0, 14.3, 15.5)`; China `(19.5, 21.4, 24.5)`; India `(9.5, 12.1, 15.5)`.
-- **Each scenario column sums to 100%** with a residual "Rest of World" (Fig 19 RoW across the
-  five scenarios = `[37.5, 28.5, 31.5, 33.5, 38.5]`).
-
-## Sources & URLs (full list in manuscript Appendix C)
-
-| Source | URL / identifier |
+| Raw filename | Official source |
 |---|---|
-| IMF WEO April 2026 | imf.org/en/publications/weo/issues/2026/04/14 |
-| IMF DataMapper (PPPSH, NGDPD, PPPGDP, LP) | imf.org/external/datamapper (@WEO) |
-| World Bank WDI — nominal | data.worldbank.org/indicator/NY.GDP.MKTP.CD |
-| World Bank WDI — PPP (constant 2021 int$) | databank.worldbank.org — NY.GDP.MKTP.PP.KD |
-| World Bank WDI — population | databank.worldbank.org — SP.POP.TOTL |
-| World Bank ICP methodology | worldbank.org/en/programs/icp/methodology |
-| UN World Population Prospects 2024 | population.un.org/wpp |
-| Maddison Project Database 2023 | rug.nl/ggdc/historicaldevelopment/maddison |
-| Bairoch (manufacturing) | "International Industrialization Levels from 1750 to 1980" |
-| Hoover inspiration | *Uncommon Knowledge*, Hoover Institution (guest Stephen Kotkin, host Peter Robinson) |
+| `wdi_nom.json` | [WDI current US$](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=1960:2025&format=json&per_page=20000) |
+| `wdi_NY.GDP.MKTP.PP.CD.json` | [WDI current PPP](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.PP.CD?date=1990:2025&format=json&per_page=12000) |
+| `wdi_NY.GDP.MKTP.PP.KD.json` | [WDI constant-2021 PPP](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.PP.KD?date=1990:2025&format=json&per_page=12000) |
+| `wdi_SP.POP.TOTL.json` | [WDI population](https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1960:2025&format=json&per_page=20000) |
+| `wdi_countries.json` | [World Bank economy roster](https://api.worldbank.org/v2/country?format=json&per_page=400) |
+| `weo_nom.json` | [IMF NGDPD](https://www.imf.org/external/datamapper/api/v1/NGDPD) |
+| `weo_PPPGDP.json` | [IMF PPPGDP](https://www.imf.org/external/datamapper/api/v1/PPPGDP) |
+| `weo_PPPSH.json` | [IMF PPPSH](https://www.imf.org/external/datamapper/api/v1/PPPSH) |
+| `weo_countries.json` | [IMF DataMapper country roster](https://www.imf.org/external/datamapper/api/v1/countries) |
 
-*Scholarly context used in interpretation: the Great Divergence debate (Pomeranz; Broadberry et
-al.), industrialisation/manufacturing-share histories, the middle-income transition literature,
-the Balassa–Samuelson framework, and Frankel's rule on matching the ruler to the question.*
+WDI data attribution and use: [World Bank data terms](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). WEO: [IMF October 2026 database](https://data.imf.org/Datasets/WEO) and [IMF copyright and terms](https://www.imf.org/en/about/copyright-and-terms); the project's license does not relicense provider data. US/West corrections supersede earlier numbers in prior reviews; no change to original author scenario assumptions or source historiography.

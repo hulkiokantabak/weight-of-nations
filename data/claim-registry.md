@@ -22,12 +22,11 @@ whole point of the project.
 
 ---
 
-## Seed entries (from the eighth-edition audit)
+## Maintained entries (seeded by the eighth-edition audit)
 
 ### KOTKIN-US-25 · "The US is ~25% of world GDP since ~1880"
-- **ruler:** nominal current-dollar · **dataset:** WDI / IMF · **last_checked:** 2026-06
-- **verdict — Holds.** Long-run average near a quarter; ~26% nominal in 2024–25, ~14.5% on PPP.
-  The 2011 trough was ~21–23%, and the line has recovered since.
+- **ruler:** nominal current-US-dollar · **dataset:** historical reconstructions; WDI 11 November 2026, official world aggregate · **last_checked:** 2026-11-29
+- **verdict — Holds as an order of magnitude.** The matched WDI endpoints are 25.94% (1990) and 26.24% (2024), up 0.30 percentage points. The earlier edition showed a small decrease on a different source and denominator; both descriptions are near a quarter. In 2024 the constant-2021 PPP share was 14.78%.
 
 ### POSTWAR-PEAK-50 · "The postwar peak of ~50% was the anomaly"
 - **ruler:** both (nominal vs PPP) · **dataset:** Maddison / WDI · **last_checked:** 2026-06
@@ -36,15 +35,12 @@ whole point of the project.
   framing is exactly right.
 
 ### JAPAN-18-4 · "Japan went from ~18% to ~4% of world GDP"
-- **ruler:** nominal current-dollar · **dataset:** WDI · **last_checked:** 2026-06
-- **verdict — Holds as a market-weight story; misleading as real-output collapse.** Peak ~18%
-  in 1994–95 (super-yen + bubble); ~3.7% in 2024. On PPP, Japan never exceeded ~8% — most of
-  the "fall" is currency unwinding plus slow growth.
+- **ruler:** nominal current-US-dollar and separately constant-2021 PPP · **dataset:** WDI 11 November 2026, official world aggregate · **last_checked:** 2026-11-29
+- **verdict — Holds for market weight, not a measure of real-output collapse.** Nominal share peaked at 18.19% in 1994 and reached 3.75% in 2024. On constant-2021 PPP the share peaks at 7.66% in 1991 and reaches 3.38% in 2024. Current-PPP gives a separate 1991 peak of 8.60%; it is not the series plotted.
 
 ### EUROPE-30-17 · "Europe (incl. UK) went from ~30% (1992) to ~17%"
-- **ruler:** mixed (the sentence blends two) · **dataset:** WDI · **last_checked:** 2026-06
-- **verdict — Roughly holds, but blended.** The "~17%" matches PPP for Europe; nominal EU+UK
-  today is closer to ~21%. The "~30% in 1992" is nominal. Two rulers in one sentence.
+- **ruler:** mixed · **dataset:** WDI 11 November 2026, official world aggregate and fixed EU-27 plus UK · **last_checked:** 2026-11-29
+- **verdict — Roughly holds, but blended.** The earlier “~30%” is nominal. In 2024 EU-27 plus UK accounted for 20.77% nominal and 16.17% on constant-2021 PPP. The fixed bloc is not all of Europe or the historical Western Europe grouping.
 
 ### CHINA-40-PRE1800 · "China was ~40% of world output before the 1800s"
 - **ruler:** PPP · **dataset:** Maddison / Bairoch · **last_checked:** 2026-06
@@ -53,15 +49,12 @@ whole point of the project.
   Contested on level and timing.
 
 ### US-5POP-25GDP · "The US is 5% of population but 25% of GDP"
-- **ruler:** both (the claim *is* a multiplier) · **dataset:** WDI / UN · **last_checked:** 2026-06
-- **verdict — Holds.** Multiplier ≈ 6 nominal, ≈ 3.6 PPP. (The US is ~4.2% of world population —
-  so the per-capita lead is, if anything, understated by "5%.")
+- **ruler:** nominal and PPP multipliers · **dataset:** WDI 11 November 2026, official world aggregates · **last_checked:** 2026-11-29
+- **verdict — Holds as a rough shorthand.** In 2024 the US was 4.18% of WDI world population, with multiples of 6.28 nominal and 3.54 constant-2021 PPP.
 
 ### INDIA-OMITTED · "India is left out of the story"
-- **ruler:** PPP · **dataset:** Maddison / WDI · **last_checked:** 2026-06
-- **verdict — The omission.** India was ~24% of world GDP in 1700, fell to ~3%, and is back to
-  ~8% PPP — the 4th-largest economy by nominal size in 2025, yet at a multiplier of just ~0.46,
-  a stage behind China.
+- **ruler:** nominal rank, constant-2021 PPP and multiplier · **dataset:** Maddison-style estimate; November 2026 WDI; October 2026 IMF WEO · **last_checked:** 2026-11-29
+- **verdict — The omission.** India was ~24% of estimated world GDP in 1700. In 2024, WDI shows 3.37% nominal, 7.84% constant-2021 PPP, and a 0.44 PPP multiplier. The old “fourth-largest in 2025” statement does not hold in the refreshed data: India was sixth among reporting individual economies in both WDI (186 economies) and the WEO 2025 column (195, with India's entry on a fiscal-year basis). The October WEO projects fourth in 2027; that is not an observed rank.
 
 ---
 

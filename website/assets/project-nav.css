@@ -1,0 +1,4 @@
+.project-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;padding:.7rem 0;font:500 .9rem/1.45 'IBM Plex Sans',system-ui,sans-serif;color:#52493F}
+.project-nav a{color:#993C1D;padding:.3rem .25rem;text-underline-offset:.18em;text-decoration:underline}
+.project-nav [aria-current="page"]{color:#221C17;text-decoration-thickness:.16em}
+.project-nav a:focus-visible{outline:2px solid #993C1D;outline-offset:2px}
