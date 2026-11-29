@@ -4,7 +4,6 @@ Run offline: python build/snapshot_modern.py RAW_DIRECTORY OUTPUT_JSON
 Endpoint URLs and raw filenames are recorded in docs/source-research.md.
 This script never fetches or commits full upstream datasets.
 """
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -32,19 +31,15 @@ def rank_extract(ranked):
 
 
 def make_snapshot(source):
-    hashes = {}
-
     def read(name):
         raw = (source / name).read_bytes()
-        hashes[name] = hashlib.sha256(raw).hexdigest()
         return json.loads(raw)
 
     wb_countries = {r["id"] for r in read("wdi_countries.json")[1] if r["region"]["id"] != "NA"}
     imf_countries = set(read("weo_countries.json")["countries"])
     assert len(wb_countries) == 217
     snapshot = {"wdi_vintage": "2026-11-11", "weo_vintage": "October 2026",
-                "retrieved": "2026-11-29", "wdi": {}, "weo": {}, "india_rank": {},
-                "raw_sha256": hashes}
+                "retrieved": "2026-11-29", "wdi": {}, "weo": {}, "india_rank": {}}
     for key, (name, indicator, start) in WDI_FILES.items():
         metadata, records = read(name)
         assert metadata["lastupdated"] == snapshot["wdi_vintage"] and metadata["pages"] == 1

@@ -1,6 +1,6 @@
 # Numerical source audit · November 29, 2026
 
-The project snapshot is in [data/snapshots/2026-11-29/modern.json](../data/snapshots/2026-11-29/modern.json). It keeps only the plotted entities, published aggregates, coverage counts, and a short ranking extract, not full provider workbooks. Upstream responses are mutable; the snapshot records their SHA‑256 hashes. The earlier source-vintage record remains in Git history.
+The project snapshot is in [data/snapshots/2026-11-29/modern.json](../data/snapshots/2026-11-29/modern.json). It keeps only the plotted entities, published aggregates, coverage counts, and a short ranking extract, not full provider workbooks. The snapshot names the upstream vintages and retrieval date. The earlier source-vintage record remains in Git history.
 
 ## Measurement choices
 

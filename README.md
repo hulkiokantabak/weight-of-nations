@@ -60,7 +60,7 @@ Editions 1–7 were static documents, rebuilt by hand from one chat to the next.
 
 The scheduled [living checks](.github/workflows/living-update.yml) verify the current release without silently fetching or publishing data. An authorized numbered review branch runs the [format builder](.github/workflows/review-editions.yml); the field-by-field source map and the update ritual live in [`skills/weight-of-nations-data-refresh/`](skills/weight-of-nations-data-refresh/).
 
-**Three layers, one honest claim.** (1) **Dated editions** for readers and citation (this PDF, the audio, the interactive page); (2) this **living public repository** as the source of truth, with each edition marked by a git tag (`v8.0`, `v8.1`, …; tags only, no GitHub Release entries); (3) the **Weight of Nations skill**, which codifies the reasoning and is the *interface* to the repo, not a second source of truth. The "living" claim is modest: the editions are dated snapshots; the report **can** be updated — by the author or by contributors via fork/PR — but updating is **optional and promised to no one**. If it is never touched again, the dated snapshot stands as a complete edition; and if the automation ever breaks, the last good PDF plus `build/data.py` is the canonical fallback. The full rationale is in [`docs/living-document.md`](docs/living-document.md); the moral center is [`CHARTER.md`](CHARTER.md).
+**Three layers, one honest claim.** (1) **Dated editions** for readers and citation (this PDF, the audio, the interactive page); (2) this **living public repository** as the source of truth, with each public edition identified by its dated copy and Git commit; (3) the **Weight of Nations skill**, which codifies the reasoning and is the *interface* to the repo, not a second source of truth. The "living" claim is modest: the editions are dated snapshots; the report **can** be updated — by the author or by contributors via fork/PR — but updating is **optional and promised to no one**. If it is never touched again, the dated snapshot stands as a complete edition; and if the automation ever breaks, the last good PDF plus `build/data.py` is the canonical fallback. The full rationale is in [`docs/living-document.md`](docs/living-document.md); the moral center is [`CHARTER.md`](CHARTER.md).
 
 ## Repository Map
 
@@ -90,6 +90,8 @@ weight-of-nations/
 ├── publication/PUBLISH-GUIDE.md   Google Books / Substack / Medium checklist
 └── .github/workflows/     living-update.yml (published-file checks) · pages.yml (deploy the site)
 ```
+
+See [the release guide](docs/releasing-editions.md) for the dated archive workflow.
 
 ## Build It Yourself
 
