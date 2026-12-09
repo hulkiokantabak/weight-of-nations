@@ -2,3 +2,10 @@
 .project-nav a{color:#993C1D;padding:.3rem .25rem;text-underline-offset:.18em;text-decoration:underline}
 .project-nav [aria-current="page"]{color:#221C17;text-decoration-thickness:.16em}
 .project-nav a:focus-visible{outline:2px solid #993C1D;outline-offset:2px}
+.chart-findings{max-width:70ch;margin:2rem 0;padding:1rem clamp(.85rem,4vw,1.6rem);border:1px solid #D7CCB9;border-radius:6px;background:#FCFAF4;color:#221C17}
+.chart-findings h2{margin-top:0}
+.chart-findings p,.chart-findings li{max-width:66ch}
+.chart-findings ul{padding-inline-start:1.4rem}
+.chart-findings li{margin-bottom:.8rem}
+.chart-findings a{color:#993C1D;text-decoration:underline;text-underline-offset:.18em}
+.chart-findings a:focus-visible{outline:2px solid #993C1D;outline-offset:2px}
