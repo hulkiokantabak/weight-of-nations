@@ -6,4 +6,7 @@ cairosvg==2.9.1
 pyspellchecker==0.9.0
 matplotlib==3.10.8
 numpy==2.3.5
-Pillow==13.0.0
+# Temporary patched Pillow builds for CVE-2026-137940. Install from repository root.
+# Source, bundled Windows wheel and stable-release handoff: docs/README-rebuild.md.
+Pillow @ file:build/vendor/pillow-13.1.0.dev0-cp312-cp312-win_amd64.whl#sha256=26f5ee8a815da641498c8184a1ef38ef39c49f3a04b0e5a8bf8f5d4aa82b6f57 ; sys_platform == "win32" and implementation_name == "cpython" and python_version == "3.12" and platform_machine == "AMD64"
+Pillow @ https://github.com/python-pillow/Pillow/archive/628f70c6b807f3fa5fc3e3ed24b2e0922da9e052.tar.gz#sha256=e23bc2b2d1a980e4d25c27aa3f0f3509cdfdfd3a4501302b066b8e280ec0afb9 ; sys_platform != "win32" or implementation_name != "cpython" or python_version != "3.12" or platform_machine != "AMD64"

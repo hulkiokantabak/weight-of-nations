@@ -95,11 +95,14 @@ See [the release guide](docs/releasing-editions.md) for the dated archive workfl
 
 ## Build It Yourself
 
-Requires Python 3. From a clean checkout:
+Use CPython 3.12. Install the [native rendering libraries for your platform](docs/README-rebuild.md) first. Run these commands from the repository root so pip can verify the platform-specific Pillow build.
 
 ```bash
 # 1. dependencies
-pip install weasyprint fonttools brotli pypdf cairosvg pyspellchecker matplotlib numpy img2pdf pillow
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r build/requirements-release.txt
+python -m pip check
 
 # 2. (optional) stage the bundled fonts for matplotlib/WeasyPrint
 mkdir -p ~/.fonts && cp build/ttf/*.ttf ~/.fonts/ && fc-cache -f
